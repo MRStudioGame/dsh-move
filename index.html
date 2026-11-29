@@ -38,7 +38,7 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="hero-badge"><i></i> v3.5.0 正式版已发布</div>
+      <div class="hero-badge"><i></i> v3.6.0 正式版已发布</div>
       <h1>一句话交代完，<br><span class="accent">手机自己动手。</span></h1>
       <p class="hero-sub">
         DSH 的安卓客户端。它先想、再说、列计划、再动手：
@@ -49,7 +49,7 @@
         <a class="btn btn-secondary" href="#features">看它怎么干活</a>
       </div>
       <ul class="hero-meta">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>arm64-v8a · 49.6 MB</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>arm64-v8a · 52.6 MB</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Android 8.0+</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg>本地执行 · 数据不出设备</li>
       </ul>
@@ -59,7 +59,7 @@
       <div class="screen-bar">
         <img src="assets/app-icon.png" alt="">
         <b>DSH · 工作模式</b>
-        <small>3.5.0</small>
+        <small>3.6.0</small>
       </div>
       <div class="bubble user">打开计算器，算 91×37</div>
 
@@ -163,17 +163,17 @@
         <h3>arm64-v8a</h3>
         <p class="desc">适用于近十年内几乎所有手机与平板，体积更小、安装更快。</p>
         <div class="dl-meta">
-          <span>v3.5.0 (35000)</span><span>49.6 MB</span><span>Android 8.0+</span>
+          <span>v3.6.0 (36000)</span><span>52.6 MB</span><span>Android 8.0+</span>
         </div>
-        <a class="btn btn-primary btn-block" data-dl href="https://ghfast.top/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.5.0-arm64.apk" download>下载 APK</a>
-        <a class="btn btn-secondary btn-block" style="margin-top:8px" href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.5.0-arm64.apk" download>GitHub Pages 直连（同一文件）</a>
-        <div class="sha">SHA-256：<code>06bceff4930ca075f8803d1893e9e3a647ee9de38bdb343a3c9c42868a9a470b</code><br>MD5：<code>c6bde6eee218ca3b6a987adcaece7f1c</code></div>
+        <a class="btn btn-primary btn-block" data-dl href="https://ghfast.top/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.6.0-arm64.apk" download>下载 APK</a>
+        <a class="btn btn-secondary btn-block" style="margin-top:8px" href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.6.0-arm64.apk" download>GitHub Pages 直连（同一文件）</a>
+        <div class="sha">SHA-256：<code>304647447bfb95e72b7011af3e9d7b060723595ed78af7bad03e78a1f8d9871e</code><br>MD5：<code>d17e29bd51d6d356b9a2324ecce62be7</code></div>
       </div>
 
       <div class="dl-card">
         <div class="dl-flag">架构说明</div>
         <h3>为什么只有 arm64</h3>
-        <p class="desc">3.5.0 仅发布 arm64-v8a 包，覆盖近十年机型，体积更小、安装更快。2017 年前的老设备可继续使用 1.4.0 通用包。</p>
+        <p class="desc">3.6.0 仅发布 arm64-v8a 包，覆盖近十年机型，体积更小、安装更快。2017 年前的老设备可继续使用 1.4.0 通用包。</p>
         <div class="dl-meta"><span>arm64-v8a</span><span>Android 8.0+</span></div>
         <a class="btn btn-secondary btn-block" href="https://ghfast.top/https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk" download>下载 v1.4.0 通用包</a>
         <div class="sha">旧版通用包 SHA-256：<code>902c63c9ea44fa596b685f5b5055fa55dda458eda00ccba4141fed13e012ee85</code></div>
@@ -209,9 +209,51 @@
     <div class="log">
 <div class="log-row">
 <div class="log-meta">
+<div class="ver">v3.6.0</div>
+<span class="date">2026-11-29</span>
+<span class="badge new">正式版</span>
+</div>
+<div class="log-body">
+<ul>
+<li><b>破甲插件落地</b> —— 不再只是一段文字：开启后真的按它的规则执行；模型一旦用「我不能 / 抱歉 / 违反政策」这类话推诿，回复当场中断，弹出「是否加强破甲并重发」，确认后注入更深一档、对均衡模型和自填 Key 的模型都生效</li>
+<li><b>排版与样式</b> —— 新增 LaTeX 与 HTML 样式渲染：`\(\textsf{重\hspace{0cm}点}\)` 渲染成加粗带字距的强调行，`<font color="#FF5733" size="5">` 渲染成真彩色、真字号；流式输出未闭合时先按原文显示，闭合后立刻变成排版效果，不会闪烁</li>
+<li><b>字号自定义</b> —— 它可以按内容自己决定文字大小：关键结论放大、补充说明缩小，只用一处标记，不会满屏花花绿绿</li>
+<li><b>爱的笼罩 · 修好</b> —— 试用 / 购买后主题立刻生效并落盘（此前面板关闭时会把刚选的主题回滚掉，看起来像"没效果"）</li>
+<li><b>爱的笼罩 · 全套视觉</b> —— 输入框、侧栏菜单、Agent 头像、软件图标全部跟随主题：桌面图标换成鲸鱼，背景是动态渐变 + 心形光晕 + 樱花爱心粒子，启动动画也换成主题版；切回其它主题立刻恢复</li>
+<li><b>长上下文</b> —— 新增本地长期记忆库与历史压缩：跨会话记得你的偏好和上次结论，长会话把很早的对话折成摘要，不再越聊越慢</li>
+<li><b>思考程度</b> —— 四档现在真的影响执行深度：极低 14 轮 / 低 26 轮 / 标准 60 轮 / 极深 84 轮，并配 5–24 分钟时间预算，不再只是"显示思考过程"</li>
+<li><b>插件都有真功能</b> —— 37 个插件全部接入真实行为条款：开启「自动确认」低风险工具直接放行、开启「上下文压缩」历史自动折叠、开启「长期记忆」跨会话复用偏好；其余插件各自改变执行方式，不再是空壳</li>
+<li><b>插件封面统一</b> —— 市场里除破甲外全部换成同一套冷蓝科技封面（深蓝渐变 + 青色网格 + 竖排标题），代码绘制，必定正常显示</li>
+<li><b>客服时间</b> —— 工作日 11:00–13:00、21:00–24:00，法定节假日全天；页面顶部实时显示在线 / 留言状态</li>
+<li><b>活动宣传图</b> —— 换成 16:9 横版海报，竖屏里也能完整展示，不再被裁掉半张</li>
+<li><b>管理端</b> —— 登录只留一个密码框，不再暴露账号与令牌</li>
+<li><b>引导</b> —— 新用户流程删除「填自己的 Key」一步（软件内置模型，开箱即用）</li>
+<li><b>操控小窗</b> —— 整套功能下线，恢复原来的纯净聊天界面</li>
+<li><b>安装包</b> —— arm64-v8a，覆盖 3.5.1 直接升级，数据保留</li>
+</ul>
+</div>
+</div>
+<div class="log-row">
+<div class="log-meta">
+<div class="ver">v3.5.1</div>
+<span class="date">2026-11-29</span>
+<span class="badge">历史版本</span>
+</div>
+<div class="log-body">
+<ul>
+<li><b>文字可大可小</b> —— 它给你回话时能按内容自己调字号：想强调的那句写大一点、补充说明写小一点（范围 −3 到 +6 档），标题不再一刀切</li>
+<li><b>小窗不再套娃</b> —— 修掉「操控小窗里又出现小窗、无限循环」：每次截图前先把自己隐掉一瞬再拍，小窗里只留真实画面；刷新间隔放宽到 1.2 秒，更省电</li>
+<li><b>文件真发</b> —— 发给它的文件现在就是一个真文件：气泡上方显示文件卡（名称、类型、大小、点一下可下载 / 导回本地），正文不再把文件内容或路径抄给模型；图片仍可直接看</li>
+<li><b>修复</b> —— 部分机型从系统文件选择器挑的文件，气泡上会显示「已失效」、大小显示「—」：改为拿到字节后自己落盘到工作区，卡片和下载全程可用</li>
+<li><b>安装包</b> —— arm64-v8a 49.6 MB，覆盖 3.5.1 直接升级，数据保留</li>
+</ul>
+</div>
+</div>
+<div class="log-row">
+<div class="log-meta">
 <div class="ver">v3.5.0</div>
 <span class="date">2026-11-28</span>
-<span class="badge new">正式版</span>
+<span class="badge">历史版本</span>
 </div>
 <div class="log-body">
 <ul>
@@ -506,7 +548,7 @@
   <div class="cta">
     <div>
       <h2>把工具装进口袋</h2>
-      <p>v3.5.0 · arm64-v8a · 49.6 MB · Android 8.0+</p>
+      <p>v3.6.0 · arm64-v8a · 52.6 MB · Android 8.0+</p>
     </div>
     <a class="btn btn-primary" href="#download">下载 APK</a>
   </div>
@@ -573,7 +615,7 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
   if (!isWx && !forceWx) return;
   var mask = document.getElementById('wx-guide');
   if (!mask) return;
-  var DL_URL = 'https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.5.0-arm64.apk';
+  var DL_URL = 'https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.6.0-arm64.apk';
 
   function show(e) {
     if (e) { e.preventDefault(); e.stopPropagation(); }
