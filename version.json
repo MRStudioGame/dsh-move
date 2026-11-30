@@ -2,20 +2,20 @@
   "app": "DSH-Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "3.6.2",
-  "build": 36020,
+  "version": "3.6.4",
+  "build": 36040,
   "minSdk": 26,
   "date": "2026-11-29",
-  "notes": "v3.6.2：修复「一开爱的笼罩就退出 App、再点桌面图标又弹出、恢复默认也跟着退出」的 P0。根因是之前用 activity-alias 在运行时切换桌面图标，停用当前入口会让系统直接结束正在运行的任务。本版彻底移除运行时切图标：桌面入口回到 MainActivity 本体、改成 singleTask 复用同一任务栈、清掉所有图标切换调用，切主题只在 App 内换视觉，全程不退出、点图标回到原界面。同时把「爱的笼罩」头像换成真正抠好的透明底鲸鱼图（白底已去干净），界面不再靠圆形裁切遮白边。其余功能与 3.6.1 一致（LaTeX/HTML 排版渲染、破甲强化与拒答重发、长期记忆、思考程度、37 插件真实功能与统一封面、活动横版海报、客服工作时间、管理端单密码、引导删除填 Key）。",
+  "notes": "v3.6.4：修复对话模式发送文件时模型读不到文件内容的问题——附件正文随消息一并下发；去掉「发来一个文件」占位话术，任意格式文件均可发送，非纯文本尽力抽取可读片段；附件不再在用户气泡回显全文，只显示文件卡。修复插件市场底部安装按钮被系统导航栏遮挡、插件页「去市场」点击无响应；修正积分签到流水文案口径；对话模式按场景自适应回复语言；首启新增使用须知与免责确认页，需勾选同意后进入主页，不同意可退出应用。其余与 3.6.3 一致。",
   "apks": {
-    "arm64": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.6.2-arm64.apk",
-    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.6.2-arm64.apk",
-    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.6.2-arm64.apk",
+    "arm64": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.6.4-arm64.apk",
+    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.6.4-arm64.apk",
+    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.6.4-arm64.apk",
     "universal": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-1.4.0-universal.apk"
   },
-  "sha256_arm64": "a9bd6081913e914f5f9b57a162b25c75397e098cc9bf6ffad8a9e58f5fb78780",
+  "sha256_arm64": "827ebdf98b7549883fe144265a140d7fba1f66fd639e0c8e1596bf72a8093dd6",
   "size_arm64": 55859175,
-  "md5_arm64": "af945799ed672228db86dece3a115817",
+  "md5_arm64": "97ffd4dc3a1298ca991e153a0c50ade7",
   "archiveOnly": false,
   "clientUpdateSource": "https://mrstudiogame.github.io/dsh-admin/api/app-version.json"
 }
