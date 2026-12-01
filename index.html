@@ -214,7 +214,7 @@
         </div>
         <a class="btn btn-primary btn-block" data-dl href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.19-arm64.apk" download>下载安卓版</a>
         <div id="dlStatus" style="margin-top:8px;font-size:12.5px;line-height:1.6;opacity:.72">点上方按钮：会自动测试几条线路，用最快的那条开始下载。</div>
-        <a class="btn btn-secondary btn-block" style="margin-top:8px" data-dl-alt href="https://ghfast.top/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.19-arm64.apk" download>备用线路（ghfast 加速，同一文件）</a>
+        <a class="btn btn-secondary btn-block" style="margin-top:8px" data-dl-alt href="https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.19-arm64.apk" download>备用线路（gh-proxy 加速，同一文件）</a>
         <div class="sha">SHA-256：<code>deba80b45c7c213ea7bfb6177049bdf909d84694b22cd02462a4fb3796cec2a3</code><br>MD5：<code>cc56212f86da0b4c6760fc1813ef8d8f</code></div>
       </div>
 
@@ -753,17 +753,14 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
   const FILE = 'DeepSeek-Harness-Move-3.7.19-arm64.apk';
   const RAW = 'https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/' + FILE;
   const PAGES = 'https://mrstudiogame.github.io/dsh-move/dl/' + FILE;
-  // v3.7.17：线路顺序与取样都按 2026-11-30 实测重排（样本 512KB）。
-  // 实测同一时刻单连接吞吐：Pages 0.3~1.9、raw 0.6~3.3、ghfast 1.5~1.7、
-  // gh-proxy 0.4~0.5、ghproxy.net 0.03~0.2 Mbps，所以 verify 时把 Pages /
-  // ghfast 放前面、ghproxy.net 压到最后只作兜底。
+  // 2026-12-01 复测：ghfast 与 moeyy 均无响应（20s / 15s 超时，0 字节），
+  // 已从线路表移除；保留 Pages / raw / gh-proxy / ghproxy.net 四条，
+  // ghproxy.net 最慢压到最后只作兜底。
   const SAMPLE = 512 * 1024;
   const ROUTES = [
     { name: 'GitHub Pages', url: PAGES, sameOrigin: true },
-    { name: '加速通道 ghfast', url: 'https://ghfast.top/' + RAW },
     { name: 'GitHub 原始地址', url: RAW },
     { name: '加速通道 gh-proxy', url: 'https://gh-proxy.com/' + RAW },
-    { name: '加速通道 moeyy', url: 'https://github.moeyy.xyz/' + RAW },
     { name: '兜底 ghproxy.net', url: 'https://ghproxy.net/' + RAW }
   ];
   const statusEl = document.getElementById('dlStatus');
