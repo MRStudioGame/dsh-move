@@ -251,7 +251,7 @@
     <div class="section-head">
       <div class="eyebrow">版本记录</div>
       <h2>更新日志</h2>
-      <p>应用内「关于 → 检查更新」只读管理端版本接口，并在 App 内直接下载新版安装包；任何分支都不会跳转官网或打开浏览器。</p>
+      <p>应用内「关于 → 检查更新」只读管理端版本接口，并在 App 内直接下载新版安装包；任何分支都不会跳转官网或打开浏览器。旧记录里提到的 ghfast、moeyy 加速通道已于 2026-12-01 下线，现已从所有线路中移除，实际可用线路以上方下载卡的实时测速结果为准。</p>
     </div>
 
     <div class="log">
@@ -761,7 +761,7 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
     { name: 'GitHub Pages', url: PAGES, sameOrigin: true },
     { name: 'GitHub 原始地址', url: RAW },
     { name: '加速通道 gh-proxy', url: 'https://gh-proxy.com/' + RAW },
-    { name: '兜底 ghproxy.net', url: 'https://ghproxy.net/' + RAW }
+    { name: '兜底 ghproxy.net（较慢）', url: 'https://ghproxy.net/' + RAW }
   ];
   const statusEl = document.getElementById('dlStatus');
   const CACHE_KEY = 'dshmove.dl.route';
