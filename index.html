@@ -43,14 +43,14 @@
       <p class="hero-sub">
         DSH 的安卓客户端。它先想、再说、列计划、再动手：
         自己看屏幕、点控件、跨应用办事，过程实时摊开，结果用人话讲给你。
-        <br><b>内置破甲插件 · 内置免费模型 · 无需填写 API · 五种主题任选。</b>
+        <br><b>拦截自动侦测 · 内置免费模型 · 无需填写 API · 五种主题任选。</b>
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#download">立即下载</a>
         <a class="btn btn-secondary" href="#features">看它怎么干活</a>
       </div>
       <ul class="hero-meta">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>arm64-v8a · 52.9 MB</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>arm64-v8a · 54.5 MB</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Android 8.0+</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg>本地执行 · 数据不出设备</li>
       </ul>
@@ -102,13 +102,13 @@
     <div class="cards">
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M8 12l3 3 5-6"/></svg></div>
-        <h3>内置破甲插件</h3>
-        <p>开箱自带「破甲」插件，开启后按它的规则真执行：模型一旦用「我不能 / 抱歉 / 违反政策」这类话推诿，回复当场中断，弹「是否加强破甲并重发」，确认后自动注入更深一档。</p>
+        <h3>拦截自动侦测</h3>
+        <p>流结束后若正文只剩云端固定拒答（「Sorry, I can't respond…」那类模板话），客户端会判定为被安全拦截并弹窗：直接换均衡内另一个模型，带完整上下文重跑，原有思考记录保留。</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 6h12v8H8l-4 3V6z"/><path d="M9 20h8a4 4 0 0 0 4-4V9"/></svg></div>
-        <h3>破甲之后，随意畅聊</h3>
-        <p>破甲通过就可以放开聊：闲聊、写东西、吐槽、查资料都不设话题门槛，它按你的语气回，不端着、不机械复读。</p>
+        <h3>一键换模型接着聊</h3>
+        <p>点「继续」就让均衡组里的下一个候选模型带上下文接手，不用重开对话、不用重贴上文；候选试完仍不行，会提示改用你自己的 DS 官方 API，并给一个直达配置的入口。</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
@@ -194,13 +194,13 @@
     <div class="section-head">
       <div class="eyebrow">下载</div>
       <h2>下载 <span class="accent">DSH-Move</span></h2>
-      <p>已发布 v3.7.20：arm64-v8a 安装包 52.9 MB，点下面的按钮直接下载；覆盖旧版升级，数据与配置保留。</p>
+      <p>已发布 v3.7.22：arm64-v8a 安装包 54.5 MB，点下面的按钮直接下载；覆盖旧版升级，数据与配置保留。</p>
     </div>
 
     <div style="margin:0 0 22px;padding:18px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)">
       <div style="font-size:17px;font-weight:700;letter-spacing:.2px">v3.7.22 已发布，下载已开放</div>
       <div style="margin-top:8px;font-size:14px;line-height:1.7;opacity:.78">
-        新增「角色模式」：模型列表里多一项自定义人设，粘贴或选一个 .txt 设定文件，选中后请求仍走均衡链路，只把系统提示词换成你那份文本（原文不改），通用的风格、思考、热配置条款不再追加。另外不登录也能直接对话、思考档位改四步推理、更新改成后台静默预下载后首页提示「新版本已就绪」，这些沿用上一版。
+        v3.7.22 新增「拦截自动侦测 + 均衡模型轮换重试」：云端返回固定英文拒答时自动判定并弹窗，点「继续」即换均衡内下一个候选模型、带完整上下文重跑，原有思考记录保留；候选试完仍不行会提示改用你自己的 DS 官方 API 并给直达配置入口。同时放宽 DeepSeek 历史导入的解析层，解析失败给出键名等可诊断信息。角色模式与破甲插件早在 3.7.20 就已移除，本版沿用纯模型选择。
       </div>
     </div>
 
@@ -210,12 +210,12 @@
         <h3>arm64-v8a</h3>
         <p class="desc">适用于近十年内几乎所有手机与平板，体积更小、安装更快。</p>
         <div class="dl-meta">
-          <span>v3.7.22 (372200)</span><span>52.9 MB</span><span>Android 8.0+</span>
+          <span>v3.7.22 (372200)</span><span>54.5 MB</span><span>Android 8.0+</span>
         </div>
         <a class="btn btn-primary btn-block" data-dl href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.22-arm64.apk" download>下载安卓版</a>
         <div id="dlStatus" style="margin-top:8px;font-size:12.5px;line-height:1.6;opacity:.72">点上方按钮：会自动测试几条线路，用最快的那条开始下载。</div>
         <a class="btn btn-secondary btn-block" style="margin-top:8px" data-dl-alt href="https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.22-arm64.apk" download>备用线路（gh-proxy 加速，同一文件）</a>
-        <div class="sha">SHA-256：<code>deba80b45c7c213ea7bfb6177049bdf909d84694b22cd02462a4fb3796cec2a3</code><br>MD5：<code>cc56212f86da0b4c6760fc1813ef8d8f</code></div>
+        <div class="sha">SHA-256：<code>83413df775f21b20b1a3536e127238f61a53642d84bacc946bb0a784c969efc5</code><br>MD5：<code>45ad63e08a7dd6398790bf2ea2200d55</code></div>
       </div>
 
       <div class="dl-card">
