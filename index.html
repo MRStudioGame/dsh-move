@@ -38,7 +38,7 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="hero-badge"><i></i> v3.7.21 · 正式版已发布 · 下载已开放</div>
+      <div class="hero-badge"><i></i> v3.7.22 · 正式版已发布 · 下载已开放</div>
       <h1>一句话交代完，<br><span class="accent">手机自己动手。</span></h1>
       <p class="hero-sub">
         DSH 的安卓客户端。它先想、再说、列计划、再动手：
@@ -60,7 +60,7 @@
       <div class="screen-bar">
         <img src="assets/app-icon.png" alt="">
         <b>DSH · 工作模式</b>
-        <small>3.7.21</small>
+        <small>3.7.22</small>
       </div>
       <div class="bubble user">打开计算器，算 91×37</div>
 
@@ -96,7 +96,7 @@
     <div class="section-head">
       <div class="eyebrow">先看介绍</div>
       <h2>五个理由，<br><span class="accent">值得等这一轮更新</span></h2>
-      <p>v3.7.21 已发布，下面这些能力全部可用，且不需要你准备任何 API Key。</p>
+      <p>v3.7.22 已发布，下面这些能力全部可用，且不需要你准备任何 API Key。</p>
     </div>
 
     <div class="cards">
@@ -198,7 +198,7 @@
     </div>
 
     <div style="margin:0 0 22px;padding:18px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)">
-      <div style="font-size:17px;font-weight:700;letter-spacing:.2px">v3.7.21 已发布，下载已开放</div>
+      <div style="font-size:17px;font-weight:700;letter-spacing:.2px">v3.7.22 已发布，下载已开放</div>
       <div style="margin-top:8px;font-size:14px;line-height:1.7;opacity:.78">
         新增「角色模式」：模型列表里多一项自定义人设，粘贴或选一个 .txt 设定文件，选中后请求仍走均衡链路，只把系统提示词换成你那份文本（原文不改），通用的风格、思考、热配置条款不再追加。另外不登录也能直接对话、思考档位改四步推理、更新改成后台静默预下载后首页提示「新版本已就绪」，这些沿用上一版。
       </div>
@@ -210,11 +210,11 @@
         <h3>arm64-v8a</h3>
         <p class="desc">适用于近十年内几乎所有手机与平板，体积更小、安装更快。</p>
         <div class="dl-meta">
-          <span>v3.7.21 (372100)</span><span>52.9 MB</span><span>Android 8.0+</span>
+          <span>v3.7.22 (372200)</span><span>52.9 MB</span><span>Android 8.0+</span>
         </div>
-        <a class="btn btn-primary btn-block" data-dl href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.21-arm64.apk" download>下载安卓版</a>
+        <a class="btn btn-primary btn-block" data-dl href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.22-arm64.apk" download>下载安卓版</a>
         <div id="dlStatus" style="margin-top:8px;font-size:12.5px;line-height:1.6;opacity:.72">点上方按钮：会自动测试几条线路，用最快的那条开始下载。</div>
-        <a class="btn btn-secondary btn-block" style="margin-top:8px" data-dl-alt href="https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.21-arm64.apk" download>备用线路（gh-proxy 加速，同一文件）</a>
+        <a class="btn btn-secondary btn-block" style="margin-top:8px" data-dl-alt href="https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.22-arm64.apk" download>备用线路（gh-proxy 加速，同一文件）</a>
         <div class="sha">SHA-256：<code>deba80b45c7c213ea7bfb6177049bdf909d84694b22cd02462a4fb3796cec2a3</code><br>MD5：<code>cc56212f86da0b4c6760fc1813ef8d8f</code></div>
       </div>
 
@@ -257,9 +257,28 @@
     <div class="log">
 <div class="log-row">
 <div class="log-meta">
-<div class="ver">v3.7.21</div>
+<div class="ver">v3.7.22</div>
 <span class="date">2026-12-01</span>
 <span class="badge new">最新版本</span>
+</div>
+<div class="log-body">
+<ul>
+<li>云端拦截侦测：新增 lib/chat/cloud_guard.dart，流结束后嗅探正文里的固定拒答特征（Sorry, I can't respond to this question 等 9 条 + 短句正则兜底），命中即标记 cloudBlocked 并写调试日志，不抛异常、不断会话</li>
+<li>拦截弹窗：命中后弹自研对话框「输出被模型安全限制拦截，是否切换均衡内另一模型继续？」，含【继续】【取消】，展示当前模型名</li>
+<li>模型轮换：点【继续】按 BalancedModels 固定顺序找下一个未被标记的候选模型，switchModel 后带最后一条完整上下自动重发；已拦模型记入 blockedModels，同一会话不会反复撞同一个</li>
+<li>轮换耗尽兜底：四个候选全被拦则弹「输出又被安全限制拦截了」，提供【去配置 API】直达「模型与密钥」页，引导改用直连接口</li>
+<li>思考保留：切换前在原有思考气泡里追加「正在尝试切换至 X 重新生成…」，不新建消息、不清历史</li>
+<li>全异步：重试走 unawaited 协程，不阻塞 UI、不锁状态机</li>
+<li>DS 历史导入放宽：conversations.json 外层再包一层对象（data / conversations / id→会话体）也能识别；仍解析不到时报错带上顶层键名，便于定位真实导出形态</li>
+<li>安装包：arm64-v8a，54.5 MB（57,156,112 字节），SHA-256 83413df775f21b20b1a3536e127238f61a53642d84bacc946bb0a784c969efc5，MD5 45ad63e08a7dd6398790bf2ea2200d55，覆盖 3.7.21 直接升级</li>
+</ul>
+</div>
+</div>
+<div class="log-row">
+<div class="log-meta">
+<div class="ver">v3.7.21</div>
+<span class="date">2026-12-01</span>
+<span class="badge">已发布</span>
 </div>
 <div class="log-body">
 <ul>
@@ -744,7 +763,7 @@
   <div class="cta">
     <div>
       <h2>装好就能用</h2>
-      <p>v3.7.21 · arm64-v8a · Android 8.0+ · 已发布，可直接下载</p>
+      <p>v3.7.22 · arm64-v8a · Android 8.0+ · 已发布，可直接下载</p>
     </div>
     <a class="btn btn-primary" href="#download">下载安卓版</a>
   </div>
@@ -786,7 +805,7 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
 // 点下载时先并发探测几条线路的首包耗时（只读 64KB 就断开），
 // 选最快的一条开始下载；全部失败则退回默认通道，保证一定能下。
 (function () {
-  const FILE = 'DeepSeek-Harness-Move-3.7.21-arm64.apk';
+  const FILE = 'DeepSeek-Harness-Move-3.7.22-arm64.apk';
   const RAW = 'https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/' + FILE;
   const PAGES = 'https://mrstudiogame.github.io/dsh-move/dl/' + FILE;
   // 2026-12-01 二次实测（curl 整包 + 浏览器同源采样）：
