@@ -48,7 +48,7 @@
         <a class="btn btn-secondary" href="#features">看它怎么干活</a>
       </div>
       <ul class="hero-meta">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>arm64-v8a · 54.5 MB</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>arm64-v8a · 54.6 MB</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Android 8.0+</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg>本地执行 · 数据不出设备</li>
       </ul>
@@ -208,12 +208,12 @@
         <h3>arm64-v8a</h3>
         <p class="desc">适用于近十年内几乎所有手机与平板，体积更小、安装更快。</p>
         <div class="dl-meta">
-          <span>v3.7.24 (372400)</span><span>54.5 MB</span><span>Android 8.0+</span>
+          <span>v3.7.24 (372400)</span><span>54.6 MB</span><span>Android 8.0+</span>
         </div>
         <a class="btn btn-primary btn-block" data-dl href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.24-arm64.apk" download>下载安卓版</a>
         <div id="dlStatus" style="margin-top:8px;font-size:12.5px;line-height:1.6;opacity:.72">点上方按钮：会自动测试几条线路，用最快的那条开始下载。</div>
         <a class="btn btn-secondary btn-block" style="margin-top:8px" data-dl-alt href="https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.24-arm64.apk" download>备用线路（gh-proxy 加速，同一文件）</a>
-        <div class="sha">SHA-256：<code>83413df775f21b20b1a3536e127238f61a53642d84bacc946bb0a784c969efc5</code><br>MD5：<code>45ad63e08a7dd6398790bf2ea2200d55</code></div>
+        <div class="sha">SHA-256：<code>2924dbcedb18c613d9a49f8c7311fa44cc677d7ac8ee7d8e7eb45a158fc328d6</code><br>MD5：<code>1545f06f024ad71cf571bd1c8d33c1b8</code></div>
       </div>
 
       <div class="dl-card">
@@ -479,8 +479,24 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
       }
     });
   }
-})();
-</script>
+  // 让下载卡的哈希/体积跟随 version.json，避免每次发版后残留上一版的旧值
+  (function syncMeta(){
+    if (!window.fetch || !document.querySelectorAll) return;
+    fetch('version.json?ts=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(v){
+        if (!v) return;
+        var codes = document.querySelectorAll('.sha code');
+        if (codes.length >= 2) {
+          if (v.sha256_arm64) codes[0].textContent = v.sha256_arm64;
+          if (v.md5_arm64) codes[1].textContent = v.md5_arm64;
+        }
+        var sz = document.querySelector('.dl-meta span:nth-child(2)');
+        if (sz && v.size_arm64) sz.textContent = (v.size_arm64 / 1048576).toFixed(1) + ' MB';
+      })
+      .catch(function(){});
+  })();
+})();</script>
 
 </body>
 </html>

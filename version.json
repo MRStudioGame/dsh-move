@@ -12,7 +12,7 @@
     "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-3.7.24-arm64.apk",
     "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.24-arm64.apk",
     "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-3.7.24-arm64.apk",
-    "universal": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-1.4.0-universal.apk"
+    "universal": "https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk"
   },
   "sha256_arm64": "2924dbcedb18c613d9a49f8c7311fa44cc677d7ac8ee7d8e7eb45a158fc328d6",
   "size_arm64": 57221648,
