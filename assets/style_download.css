@@ -1,0 +1,51 @@
+﻿/* ============================================================
+   v3.7.25 下载站增强层（仿一线大厂官网）
+   只覆盖视觉，不动任何 HTML 结构 / JS 功能 ID / 下载逻辑。
+   ============================================================ */
+.hero{position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(900px 420px at 50% -10%,rgba(94,106,210,.14),transparent 70%);
+}
+.hero .hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border:1px solid var(--hairline-strong);border-radius:var(--r-pill);
+  background:var(--surface-2);color:var(--ink-muted);font-size:12.5px;
+}
+.hero .hero-badge i{
+  width:7px;height:7px;border-radius:50%;background:var(--success);
+  box-shadow:0 0 0 4px rgba(39,166,68,.14);
+}
+.nav .brand,.nav .logo{font-family:var(--f-display);font-weight:700;letter-spacing:-.6px}
+#download .section-head h2{font-family:var(--f-display);letter-spacing:-1px}
+#download .btn-primary{
+  position:relative;min-height:56px;font-size:16px;font-weight:700;
+  border-radius:var(--r-lg);letter-spacing:.2px;
+  box-shadow:0 8px 24px rgba(94,106,210,.28);
+}
+#download .btn-primary::after{
+  content:"\2193";position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  font-size:20px;opacity:.9;
+}
+#download .btn-secondary{min-height:46px;border-radius:var(--r-lg)}
+#download .btn-block{width:100%}
+#highlights .card,#features .card,#features .grid>div{
+  border:1px solid var(--hairline);border-radius:var(--r-lg);
+  transition:border-color .18s ease,transform .18s ease;
+}
+#highlights .card:hover,#features .card:hover,#features .grid>div:hover{
+  border-color:var(--hairline-tertiary);transform:translateY(-2px);
+}
+#changelog .log-row{
+  border:1px solid var(--hairline);border-radius:var(--r-lg);
+  padding:18px;margin-bottom:12px;background:var(--surface-1);
+}
+#changelog .badge.new{background:rgba(39,166,68,.14);color:var(--success);border-color:rgba(39,166,68,.3)}
+#faq details{border:1px solid var(--hairline);border-radius:var(--r-lg);padding:14px 16px}
+#faq details[open]{border-color:var(--hairline-strong)}
+.footer{border-top:1px solid var(--hairline)}
+@media (max-width:640px){
+  #download .btn-primary{min-height:58px;font-size:17px}
+  #download .btn-primary::after{right:16px}
+  .hero .hero-badge{font-size:11.5px}
+}
