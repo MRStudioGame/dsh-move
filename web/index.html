@@ -319,21 +319,29 @@ async function pushCloud(){
 async function pullCloud(silent){
   if(!user){if(!silent)$('setErr').textContent='请先登录';return}
   try{
-    const r=await fetch(NTFY+'/json?poll=1');
-    const t=await r.text();
-    for(const line of t.split('\n')){
-      if(!line.trim())continue;
-      const msg=JSON.parse(line);
-      let body;try{body=JSON.parse(msg.message||'{}')}catch(e){continue}
-      if(body.type!=='state'||body.username!==user.username)continue;
-      points=Number(body.points)||0;S(K.points,points);
-      if(body.sessions&&body.sessions.length){sessions=body.sessions;S(K.sessions,sessions)}
-      if(body.signed)S(K.signed,body.signed);
-      if(body.invite)S(K.invite,body.invite);
-      $('setErr').textContent='';$('syncInfo').textContent='已从云端同步 · '+new Date().toLocaleTimeString();
-      renderAll();
+    const seen=new Set(); let best=null;
+    // 循环消费队列，取该用户时间戳最新的一条
+    for(let i=0;i<20;i++){
+      const r=await fetch(NTFY+'/json?poll=1');
+      const t=await r.text(); let got=0;
+      for(const line of t.split('\n')){
+        if(!line.trim())continue;
+        let msg;try{msg=JSON.parse(line)}catch(e){continue}
+        if(seen.has(msg.id))continue; seen.add(msg.id); got++;
+        let body;try{body=JSON.parse(msg.message||'{}')}catch(e){continue}
+        if(body.type!=='state'||body.username!==user.username)continue;
+        if(!best||(body.at||0)>(best.at||0))best=body;
+      }
+      if(got===0)break;
     }
-    if(!silent&&!$('syncInfo').textContent)$('setErr').textContent='云端暂无你的账号状态';
+    if(best){
+      points=Number(best.points)||0;S(K.points,points);
+      if(best.sessions&&best.sessions.length){sessions=best.sessions;S(K.sessions,sessions)}
+      if(best.signed)S(K.signed,best.signed);
+      if(best.invite)S(K.invite,best.invite);
+      $('setErr').textContent='';$('syncInfo').textContent='已从端同步 · '+new Date().toLocaleTimeString();
+      renderAll();
+    }else if(!silent){$('setErr').textContent='云端暂无你的账号状态'}
   }catch(e){if(!silent)$('setErr').textContent='同步失败：'+e.message}
 }
 
