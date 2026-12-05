@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DSH-Move 网页端</title>
+<link rel="icon" type="image/png" href="../assets/app-icon.png">
+<style>
+:root{
+  --bg:#0d1117;--surface:#161b22;--surface2:#1c2330;--line:#273040;
+  --txt:#e6edf3;--dim:#93a1b1;--brand:#4f8cff;--brand2:#2f54eb;
+  --ok:#3fb950;--warn:#d29922;--danger:#f85149;--gold:#ffd66b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
+  font:14px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",system-ui}
+button,input,textarea{font-family:inherit}
+.app{display:flex;flex-direction:column;height:100dvh;max-width:900px;margin:0 auto;
+  background:var(--surface);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.top{height:56px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;
+  border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.brand i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+  display:grid;place-items:center;font-style:normal;font-size:13px}
+.top .spacer{flex:1}
+.chip{padding:4px 9px;border-radius:999px;border:1px solid var(--line);font-size:11.5px;color:var(--dim);cursor:pointer}
+.chip:hover{border-color:var(--brand);color:var(--txt)}
+.pts{color:var(--gold);font-weight:700}
+.body{flex:1;display:flex;min-height:0}
+.side{width:190px;flex:none;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.side .new{margin:10px;border:1px solid var(--brand);color:var(--brand);background:transparent;
+  border-radius:9px;padding:9px;cursor:pointer;font-size:13px;font-weight:600}
+.side .new:hover{background:var(--brand);color:#fff}
+.slist{flex:1;overflow-y:auto;padding:0 8px 10px}
+.sitem{padding:9px 10px;border-radius:8px;margin:3px 0;cursor:pointer;font-size:12.5px;
+  color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sitem:hover{background:var(--surface2)}
+.sitem.on{background:var(--brand2);color:#fff}
+.side .foot{padding:10px;border-top:1px solid var(--line);font-size:11px;color:var(--dim)}
+.chat{flex:1;display:flex;flex-direction:column;min-width:0}
+.msgs{flex:1;overflow-y:auto;padding:16px}
+.msg{margin:0 0 14px;display:flex;gap:8px}
+.msg.me{flex-direction:row-reverse}
+.bub{max-width:78%;padding:9px 12px;border-radius:12px;background:var(--surface2);
+  white-space:pre-wrap;word-break:break-word;font-size:13.5px}
+.msg.me .bub{background:var(--brand2);color:#fff}
+.who{font-size:10.5px;color:var(--dim);margin-bottom:3px}
+.input{border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;background:var(--surface)}
+.input textarea{flex:1;resize:none;height:44px;background:var(--surface2);color:var(--txt);
+  border:1px solid var(--line);border-radius:10px;padding:10px;outline:none}
+.input textarea:focus{border-color:var(--brand)}
+.input button{width:66px;border:none;border-radius:10px;background:var(--brand);color:#fff;
+  cursor:pointer;font-weight:600}
+.input button:disabled{opacity:.5}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;
+  justify-content:center;z-index:50;padding:16px}
+.mask.on{display:flex}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  width:min(430px,100%);max-height:86vh;overflow-y:auto;padding:22px}
+.modal h3{margin:0 0 14px;font-size:17px}
+.modal label{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
+.modal input{width:100%;background:var(--surface2);border:1px solid var(--line);
+  border-radius:9px;padding:10px;color:var(--txt);outline:none}
+.modal input:focus{border-color:var(--brand)}
+.modal .row{display:flex;gap:8px;margin-top:16px}
+.modal .row button{flex:1;padding:10px;border:none;border-radius:9px;cursor:pointer;font-weight:600}
+.btn1{background:var(--brand);color:#fff}.btn2{background:var(--surface2);color:var(--txt);border:1px solid var(--line)!important}
+.err{color:var(--danger);font-size:12px;margin-top:8px;min-height:16px}
+.tip{font-size:11.5px;color:var(--dim);margin-top:10px}
+.card{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{display:block;font-size:18px;color:var(--gold)}
+.stat span{font-size:11px;color:var(--dim)}
+a{color:var(--brand)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand"><i>D</i> DSH-Move 网页端</div>
+    <div class="spacer"></div>
+    <div class="chip pts" id="ptsChip" onclick="openPoints()">积分 0</div>
+    <div class="chip" onclick="openAuth()" id="userChip">登录</div>
+  </div>
+  <div class="body">
+    <aside class="side">
+      <button class="new" onclick="newSession()">＋ 新对话</button>
+      <div class="slist" id="sessions"></div>
+      <div class="foot">
+        <div class="chip" style="display:block;text-align:center;margin-bottom:6px" onclick="openActivity()">活动中心</div>
+        <div class="chip" style="display:block;text-align:center" onclick="openSettings()">设置 / 同步</div>
+      </div>
+    </aside>
+    <section class="chat">
+      <div class="msgs" id="msgs"></div>
+      <div class="input">
+        <textarea id="txt" placeholder="输入消息…（Enter 发送，Shift+Enter 换行）"></textarea>
+        <button id="sendBtn" onclick="send()">发送</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- 登录/注册 -->
+<div class="mask" id="authMask"><div class="modal">
+  <h3 id="authTitle">登录 / 注册</h3>
+  <label>用户名</label><input id="au" placeholder="中文、字母、数字均可">
+  <label>密码</label><input id="ap" type="password" placeholder="至少 4 位">
+  <label id="inviteLabel" class="hide">邀请码（选填）</label><input id="ai" class="hide" placeholder="6 位邀请码">
+  <div class="err" id="authErr"></div>
+  <div class="row"><button class="btn1" onclick="doLogin()">登录</button>
+    <button class="btn2" onclick="doRegister()">注册</button></div>
+  <div class="tip">新用户注册赠送 100,000 限时积分（7 天）</div>
+  <div class="row"><button class="btn2" onclick="closeMasks()">关闭</button></div>
+</div></div>
+
+<!-- 积分/签到/邀请 -->
+<div class="mask" id="pointsMask"><div class="modal">
+  <h3>积分与活动</h3>
+  <div class="grid" id="statGrid"></div>
+  <div class="card"><b>每日签到</b><div class="tip" id="checkinInfo"></div>
+    <div class="row"><button class="btn1" id="checkinBtn" onclick="doCheckin()">签到领取</button></div></div>
+  <div class="card"><b>邀请好友</b><div class="tip" id="inviteInfo"></div>
+    <div class="row"><button class="btn2" onclick="copyInvite()">复制邀请文案</button></div></div>
+  <div class="row"><button class="btn2" onclick="closeMasks()">关闭</button></div>
+</div></div>
+
+<!-- 活动中心 -->
+<div class="mask" id="activityMask"><div class="modal">
+  <h3>活动中心</h3>
+  <div class="card"><b>每日签到</b><div class="tip">阶梯福利 · 当天 24:00 清零 · 漏签不补</div>
+    <div class="row"><button class="btn1" onclick="closeMasks();openPoints()">去签到</button></div></div>
+  <div class="card"><b>邀请好友领积分</b><div class="tip">邀请者 5 万，好友 200 积分</div>
+    <div class="row"><button class="btn1" onclick="closeMasks();openPoints()">去邀请</button></div></div>
+  <div class="card"><b>工作模式</b><div class="tip">网页端仅支持对话</div>
+    <div class="row"><button class="btn2" onclick="workModeTip()">了解更多</button></div></div>
+  <div class="row"><button class="btn2" onclick="closeMasks()">关闭</button></div>
+</div></div>
+
+<!-- 工作模式提示 -->
+<div class="mask" id="workMask"><div class="modal" style="text-align:center">
+  <h3>工作模式下载 app 才能使用</h3>
+  <div class="tip">网页端仅提供对话能力。自动化操控、文件工具、命令执行等需下载 App。</div>
+  <div class="row"><button class="btn1" onclick="location.href='../#download'">前往下载</button>
+    <button class="btn2" onclick="closeMasks()">知道了</button></div>
+</div></div>
+
+<!-- 设置 -->
+<div class="mask" id="setMask"><div class="modal">
+  <h3>设置 / 云同步</h3>
+  <div class="tip">填入与 App 相同的 GitHub token（contents 写权限，仓库 MRStudioGame/dsh-admin），
+    即可与 App 双向同步账号、积分与会话。</div>
+  <label>GitHub Token</label><input id="ghToken" type="password" placeholder="github_pat_…">
+  <div class="err" id="setErr"></div>
+  <div class="row"><button class="btn1" onclick="saveToken()">保存并同步</button>
+    <button class="btn2" onclick="pullCloud()">从云端拉取</button></div>
+  <div class="tip" id="syncInfo"></div>
+  <div class="row"><button class="btn2" onclick="closeMasks()">关闭</button></div>
+</div></div>
+
+<script>
+const API='https://api.github.com/repos/MRStudioGame/dsh-admin/contents/';
+const BRANCH='data';
+const KEYS={user:'dsh_web_user',points:'dsh_web_points',sessions:'dsh_web_sessions',token:'dsh_web_gh_token',signed:'dsh_web_signed',invite:'dsh_web_invite'};
+const DS_KEYS=['sk-196f9faa42e44fe1bb79cb10bb7b6f2d','sk-89067d822cec4b2783c2c912bfd6769c'];
+let user=null,points=0,sessions=[],cur=null,keyIdx=0;
+
+const $=id=>document.getElementById(id);
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const S=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function closeMasks(){document.querySelectorAll('.mask').forEach(m=>m.classList.remove('on'))}
+function openAuth(){closeMasks();$('authMask').classList.add('on')}
+function openPoints(){closeMasks();renderPoints();$('pointsMask').classList.add('on')}
+function openActivity(){closeMasks();$('activityMask').classList.add('on')}
+function openSettings(){closeMasks();$('setMask').classList.add('on');$('ghToken').value=localStorage.getItem(KEYS.token)||''}
+function workModeTip(){closeMasks();$('workMask').classList.add('on')}
+
+function boot(){
+  user=J(KEYS.user,null); points=J(KEYS.points,0); sessions=J(KEYS.sessions,[]);
+  if(!sessions.length){sessions=[{id:'s'+Date.now(),title:'新对话',messages:[]}];S(KEYS.sessions,sessions)}
+  cur=sessions[0].id;
+  renderAll();
+}
+function renderAll(){renderUser();renderSessions();renderMsgs()}
+function renderUser(){
+  $('userChip').textContent=user?user.username:'登录';
+  $('ptsChip').textContent='积分 '+points.toLocaleString();
+}
+function renderSessions(){
+  $('sessions').innerHTML=sessions.map(s=>`<div class="sitem ${s.id===cur?'on':''}" onclick="pickSession('${s.id}')">${esc(s.title)}</div>`).join('');
+}
+function pickSession(id){cur=id;renderSessions();renderMsgs()}
+function newSession(){const s={id:'s'+Date.now(),title:'新对话',messages:[]};sessions.unshift(s);cur=s.id;S(KEYS.sessions,sessions);renderAll()}
+function renderMsgs(){
+  const s=sessions.find(x=>x.id===cur); const m=$('msgs');
+  if(!s||!s.messages.length){m.innerHTML='<div class="tip" style="margin:auto;text-align:center">开始一段对话吧<br><span style="color:#4f8cff">网页端与 App 会话同步</span></div>';return}
+  m.innerHTML=s.messages.map(x=>`<div class="msg ${x.role==='user'?'me':''}"><div><div class="who">${x.role==='user'?'我':'DSH'}</div><div class="bub">${md(x.text)}</div></div></div>`).join('');
+  m.scrollTop=m.scrollHeight;
+}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function md(t){return esc(t).replace(/```([\s\S]*?)```/g,'<pre style="white-space:pre-wrap;background:#0d1117;padding:10px;border-radius:8px">$1</pre>')
+  .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^### (.+)$/gm,'<h3>$1</h3>').replace(/^## (.+)$/gm,'<h2>$1</h2>').replace(/^# (.+)$/gm,'<h1>$1</h1>')}
+
+async function doLogin(){
+  const u=$('au').value.trim(),p=$('ap').value.trim(); $('authErr').textContent='';
+  if(!u||!p){$('authErr').textContent='请填写账号与密码';return}
+  const acc=J('dsh_web_acc',{});
+  if(!acc[u]||acc[u]!==p){$('authErr').textContent='账号或密码错误';return}
+  user={username:u,createdAt:J('dsh_web_created_'+u,Date.now())};
+  S(KEYS.user,user); await pullCloud(); closeMasks(); renderAll();
+}
+async function doRegister(){
+  const u=$('au').value.trim(),p=$('ap').value.trim(); $('authErr').textContent='';
+  if(!u||p.length<4){$('authErr').textContent='账号非空，密码至少 4 位';return}
+  const acc=J('dsh_web_acc',{});
+  if(acc[u]){$('authErr').textContent='账号已存在';return}
+  acc[u]=p;S('dsh_web_acc',acc);S('dsh_web_created_'+u,Date.now());
+  user={username:u,createdAt:Date.now()};S(KEYS.user,user);
+  points=100000;S(KEYS.points,points);
+  const inv=$('ai').value.trim();
+  if(inv&&inv.length===6){points+=200;S(KEYS.points,points)}
+  await pushCloud();closeMasks();renderAll();
+  alert('注册成功！已赠送 100,000 限时积分（7 天）');
+}
+
+function todayPoints(){
+  if(!user)return 10000;
+  const days=Math.floor((Date.now()-user.createdAt)/86400000);
+  const w=Math.floor(days/7),d=new Date().getDay();
+  if(w===0)return d===0||d===6?25000:10000;
+  if(w===1)return d===0||d===6?20000:8000;
+  return [8000,8000,10000,8000,10000,13000,13000][(d+6)%7];
+}
+function doCheckin(){
+  if(!user){openAuth();return}
+  const t=new Date().toDateString();const signed=J(KEYS.signed,[]);
+  if(signed.includes(t)){alert('今日已签到');return}
+  signed.push(t);S(KEYS.signed,signed);points+=todayPoints();S(KEYS.points,points);pushCloud();renderAll();renderPoints();
+  alert('签到成功，+'+todayPoints().toLocaleString()+' 积分（当天 24:00 清零）');
+}
+function renderPoints(){
+  const signed=J(KEYS.signed,[]);const done=signed.includes(new Date().toDateString());
+  const invite=J(KEYS.invite,'');
+  $('statGrid').innerHTML=`<div class="stat"><b>${points.toLocaleString()}</b><span>总余额</span></div>
+    <div class="stat"><b>${todayPoints().toLocaleString()}</b><span>今日可领</span></div>`;
+  $('checkinInfo').textContent=done?'今日已签到，明天再来':'今日额度 '+todayPoints().toLocaleString()+' 积分 · 当天 24:00 清零，漏签不补';
+  $('checkinBtn').disabled=done;
+  $('inviteInfo').textContent=invite?('我的邀请码：'+invite+'（邀请者 5 万 / 好友 200）'):'注册满 24 小时后可生成邀请码';
+}
+async function copyInvite(){
+  if(!user){openAuth();return}
+  if(Date.now()-user.createdAt<86400000){alert('注册满 24 小时后才能参加');return}
+  let inv=J(KEYS.invite,'');
+  if(!inv){const cs='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    inv=Array.from({length:6},()=>cs[Math.floor(Math.random()*cs.length)]).join('');S(KEYS.invite,inv)}
+  const text=`我在 dsh move 等你来啊！每日送积分可以免费用，注册填我的邀请码 ${inv}，官网：https://mrstudiogame.github.io/dsh-move/ 邀请码：${inv}`;
+  try{await navigator.clipboard.writeText(text);alert('邀请文案已复制')}catch(e){prompt('复制以下内容：',text)}
+}
+
+async function send(){
+  const s=sessions.find(x=>x.id===cur);const t=$('txt').value.trim();
+  if(!t||!s)return;
+  if(!user){openAuth();return}
+  if(points<=0){alert('积分不足，无法使用均衡模型，请先签到或充值');return}
+  s.messages.push({role:'user',text:t});$('txt').value='';renderMsgs();
+  const btn=$('sendBtn');btn.disabled=true;
+  try{
+    const key=DS_KEYS[keyIdx++%DS_KEYS.length];
+    const res=await fetch('https://api.deepseek.com/v1/chat/completions',{method:'POST',
+      headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},
+      body:JSON.stringify({model:'deepseek-chat',stream:false,
+        messages:[{role:'system',content:'你是dsh，直接、不废话的助手。用简体中文。'},{role:'user',content:t}]})});
+    const j=await res.json();
+    const out=j.choices?.[0]?.message?.content||'（无回复）';
+    s.messages.push({role:'assistant',text:out});
+    const used=j.usage?.total_tokens||t.length;points=Math.max(0,points-Math.ceil(used*1.7));
+    if(!s.title||s.title==='新对话')s.title=t.slice(0,16);
+    S(KEYS.points,points);S(KEYS.sessions,sessions);pushCloud();
+  }catch(e){s.messages.push({role:'assistant',text:'请求失败：'+e.message})}
+  btn.disabled=false;renderAll();
+}
+
+async function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+async function ghPut(path,obj){
+  const token=localStorage.getItem(KEYS.token);if(!token)return false;
+  let sha='';
+  try{const r=await fetch(API+path+'?ref='+BRANCH,{headers:{Authorization:'Bearer '+token}});
+    if(r.ok)sha=(await r.json()).sha}catch(e){}
+  const body={message:'web sync '+new Date().toISOString(),content:await b64(JSON.stringify(obj,null,2)),branch:BRANCH};
+  if(sha)body.sha=sha;
+  const r=await fetch(API+path,{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  return r.ok;
+}
+async function ghGet(path){
+  const token=localStorage.getItem(KEYS.token);if(!token)return null;
+  try{const r=await fetch(API+path+'?ref='+BRANCH,{headers:{Authorization:'Bearer '+token}});
+    if(!r.ok)return null;const j=await r.json();return JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))}catch(e){return null}
+}
+async function pushCloud(){
+  if(!user||!localStorage.getItem(KEYS.token))return;
+  const key=user.username.replace(/[^\w\u4e00-\u9fa5-]/g,'_');
+  await ghPut('data/users/'+key+'.json',{username:user.username,points:points,createdAt:user.createdAt,updatedAt:Date.now(),sessions:sessions,
+    signed:J(KEYS.signed,[]),invite:J(KEYS.invite,'')});
+  $('syncInfo')&&($('syncInfo').textContent='已同步到云端 · '+new Date().toLocaleTimeString());
+}
+async function pullCloud(){
+  if(!user){$('setErr').textContent='请先登录';return}
+  const key=user.username.replace(/[^\w\u4e00-\u9fa5-]/g,'_');
+  const d=await ghGet('data/users/'+key+'.json');
+  if(!d){$('setErr').textContent='云端无此账号数据或 token 无效';return}
+  points=d.points||0;S(KEYS.points,points);
+  if(d.sessions&&d.sessions.length){sessions=d.sessions;S(KEYS.sessions,sessions)}
+  if(d.signed)S(KEYS.signed,d.signed);
+  if(d.invite)S(KEYS.invite,d.invite);
+  $('setErr').textContent='';$('syncInfo').textContent='已从云端同步积分与会话';renderAll();
+}
+async function saveToken(){
+  const t=$('ghToken').value.trim();if(!t){$('setErr').textContent='请填写 token';return}
+  localStorage.setItem(KEYS.token,t);$('setErr').textContent='';
+  await pullCloud();
+}
+
+$('txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+document.querySelectorAll('.mask').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeMasks()}));
+boot();
+</script>
+</body>
+</html>
