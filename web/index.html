@@ -200,16 +200,17 @@ button,input,textarea{font-family:inherit}
 
 <div class="mask" id="setMask"><div class="modal">
   <h3>设置 / 云同步</h3>
-  <div class="tip">填入与 App 相同的 GitHub token（contents 写权限，仓库 MRStudioGame/dsh-admin），
-    账号、积分、签到、邀请、会话即可双向同步。不填则仅本机使用。</div>
-  <label>GitHub Token</label><input id="ghToken" type="password" placeholder="github_pat_…">
+  <div class="tip">⚡ 零配置同步：网页端与 App 通过公共同步通道自动同步账号、积分、签到、邀请、会话，无需填写任何内容。</div>
+  
   <div class="err" id="setErr"></div>
-  <div class="row"><button class="btn1" onclick="saveToken()">保存并同步</button><button class="btn2" onclick="pullCloud()">从云端拉取</button></div>
+  <div class="row"><button class="btn1" onclick="pushCloud()">立即同步到 App</button><button class="btn2" onclick="pullCloud()">从 App 拉取</button></div>
   <div class="tip" id="syncInfo"></div>
   <div class="row"><button class="btn2" onclick="closeMasks()">关闭</button></div>
 </div></div>
 
 <script>
+const STATE_TOPIC='dshstate_7b3e91c4a8d20f6e';
+const NTFY='https://ntfy.sh/'+STATE_TOPIC;
 const API='https://api.github.com/repos/MRStudioGame/dsh-admin/contents/';
 const RAW='https://raw.githubusercontent.com/MRStudioGame/dsh-admin/data/data/users/';
 const DS_KEYS=['sk-196f9faa42e44fe1bb79cb10bb7b6f2d','sk-89067d822cec4b2783c2c912bfd6769c'];
@@ -232,8 +233,7 @@ function closeMasks(){document.querySelectorAll('.mask').forEach(m=>m.classList.
 function openAuth(){closeMasks();$('authMask').classList.add('on')}
 function openPoints(){closeMasks();renderPoints();$('pointsMask').classList.add('on')}
 function openActivity(){closeMasks();$('activityMask').classList.add('on')}
-function openSettings(){closeMasks();$('setMask').classList.add('on');$('ghToken').value=localStorage.getItem(K.token)||'';
-  $('syncInfo').textContent=localStorage.getItem(K.token)?'已配置云同步 token':'未配置 token（仅本机使用）'}
+function openSettings(){closeMasks();$('setMask').classList.add('on');$('syncInfo').textContent='自动同步已开启（无需配置）'}
 function workTip(){closeMasks();$('workMask').classList.add('on')}
 function quick(t){$('txt').value=t;$('txt').focus()}
 
@@ -241,7 +241,7 @@ function boot(){user=J(K.user,null);points=J(K.points,0);sessions=J(K.sessions,[
   if(!sessions.length){sessions=[{id:'s'+Date.now(),title:'新对话',messages:[]}];S(K.sessions,sessions)}
   cur=sessions[0].id;renderAll();
   // 登录后自动从云端拉取
-  if(user&&localStorage.getItem(K.token))pullCloud(true)}
+  if(user)pullCloud(true)}
 function renderAll(){renderUser();renderSessions();renderMsgs()}
 function renderUser(){$('userChip').textContent=user?user.username:'登录';$('ptsChip').textContent='积分 '+Number(points||0).toLocaleString()}
 function renderSessions(){$('sessions').innerHTML=sessions.map(s=>
@@ -308,32 +308,34 @@ async function send(){const s=sessions.find(x=>x.id===cur),t=$('txt').value.trim
   }catch(e){s.messages.push({role:'assistant',text:'请求失败：'+e.message})}
   btn.disabled=false;btn.textContent='发送';renderAll()}
 
-async function b64(s){return btoa(unescape(encodeURIComponent(s)))}
-async function keyOf(){return user.username.replace(/[^\w\u4e00-\u9fa5-]/g,'_')}
-async function ghPut(path,obj){const token=localStorage.getItem(K.token);if(!token)return false;
-  let sha='';try{const r=await fetch(API+path+'?ref=data',{headers:{Authorization:'Bearer '+token}});
-    if(r.ok)sha=(await r.json()).sha}catch(e){}
-  const body={message:'web sync '+new Date().toISOString(),content:await b64(JSON.stringify(obj,null,2)),branch:'data',...(sha?{sha}:{})};
-  const r=await fetch(API+path,{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
-  return r.ok}
-async function ghGet(path){const token=localStorage.getItem(K.token);if(!token)return null;
-  try{const r=await fetch(RAW+path.split('/').pop()+'?t='+Date.now(),{headers:{Authorization:'Bearer '+token}});
-    if(!r.ok)return null;return await r.json()}catch(e){return null}}
-async function pushCloud(){if(!user||!localStorage.getItem(K.token))return;
-  await ghPut('data/users/'+await keyOf()+'.json',{username:user.username,points:points,createdAt:user.createdAt,
-    updatedAt:Date.now(),sessions:sessions,signed:J(K.signed,[]),invite:J(K.invite,''),
-    version:'web-4.0.4'});
-  $('syncInfo')&&($('syncInfo').textContent='已同步 · '+new Date().toLocaleTimeString())}
-async function pullCloud(silent){if(!user){if(!silent)$('setErr').textContent='请先登录';return}
-  const token=localStorage.getItem(K.token);if(!token){if(!silent)$('setErr').textContent='请先填写 GitHub token';return}
-  const d=await ghGet('data/users/'+await keyOf()+'.json');
-  if(!d){if(!silent)$('setErr').textContent='云端暂无此账号数据';return}
-  points=Number(d.points)||0;S(K.points,points);
-  if(d.sessions&&d.sessions.length){sessions=d.sessions;S(K.sessions,sessions)}
-  if(d.signed)S(K.signed,d.signed);if(d.invite)S(K.invite,d.invite);
-  $('setErr').textContent='';$('syncInfo').textContent='已从云端同步积分与会话';renderAll()}
-async function saveToken(){const t=$('ghToken').value.trim();if(!t){$('setErr').textContent='请填写 token';return}
-  localStorage.setItem(K.token,t);$('setErr').textContent='';await pullCloud()}
+async function pushCloud(){
+  if(!user)return;
+  try{await fetch(NTFY,{method:'POST',headers:{'Content-Type':'text/plain','X-Title':'dshstate'},
+    body:JSON.stringify({type:'state',username:user.username,points:points,
+      sessions:sessions,signed:J(K.signed,[]),invite:J(K.invite,''),at:Date.now()})});
+    $('syncInfo')&&($('syncInfo').textContent='已同步 · '+new Date().toLocaleTimeString());
+  }catch(e){$('syncInfo')&&($('syncInfo').textContent='同步失败：'+e.message)}
+}
+async function pullCloud(silent){
+  if(!user){if(!silent)$('setErr').textContent='请先登录';return}
+  try{
+    const r=await fetch(NTFY+'/json?poll=1');
+    const t=await r.text();
+    for(const line of t.split('\n')){
+      if(!line.trim())continue;
+      const msg=JSON.parse(line);
+      let body;try{body=JSON.parse(msg.message||'{}')}catch(e){continue}
+      if(body.type!=='state'||body.username!==user.username)continue;
+      points=Number(body.points)||0;S(K.points,points);
+      if(body.sessions&&body.sessions.length){sessions=body.sessions;S(K.sessions,sessions)}
+      if(body.signed)S(K.signed,body.signed);
+      if(body.invite)S(K.invite,body.invite);
+      $('setErr').textContent='';$('syncInfo').textContent='已从云端同步 · '+new Date().toLocaleTimeString();
+      renderAll();
+    }
+    if(!silent&&!$('syncInfo').textContent)$('setErr').textContent='云端暂无你的账号状态';
+  }catch(e){if(!silent)$('setErr').textContent='同步失败：'+e.message}
+}
 
 $('txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
 document.querySelectorAll('.mask').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeMasks()}));
