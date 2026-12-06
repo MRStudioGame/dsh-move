@@ -29,7 +29,7 @@
       <a href="web/">网页端</a>
     <a href="#credits">制作人</a></nav>
     <div class="nav-cta">
-      <a class="btn btn-primary" href="https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.8-arm64.apk" download>立即下载</a>
+      <a class="btn btn-primary" href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.2.8-arm64.apk" download>立即下载</a>
     </div>
   </div>
 </header>
@@ -46,7 +46,7 @@
         <br><b>拦截自动侦测 · 内置免费模型 · 无需填写 API · 五种主题任选。</b>
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.8-arm64.apk" download>立即下载</a>
+        <a class="btn btn-primary" href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.2.8-arm64.apk" download>立即下载</a>
         <a class="btn btn-secondary" href="#features">看它怎么干活</a>
         <a class="btn btn-web" href="web/">网页端<small>ios，android 都能使用</small></a>
       </div>
@@ -217,7 +217,7 @@
         <div class="dl-meta">
           <span>4.2.8 (420800)</span><span>58.4 MB</span><span>Android 8.0+</span>
         </div>
-        <a class="btn btn-primary btn-block" data-dl href="https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.8-arm64.apk" download>下载安卓版</a>
+        <a class="btn btn-primary btn-block" data-dl href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.2.8-arm64.apk" download>下载安卓版</a>
         <div id="dlStatus" style="margin-top:8px;font-size:12.5px;line-height:1.6;opacity:.72">点上方按钮立即下载（最快直连，无需等待）。</div>
         <div style="margin-top:10px;font-size:12px;color:#93a1b1">下载慢？点下面线路切换（同一安装包，选你网络最快的）：</div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
@@ -360,7 +360,7 @@
       <h2>装好就能用</h2>
       <p>4.2.8 · arm64-v8a · Android 8.0+</p>
     </div>
-    <a class="btn btn-primary" href="https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.2.8-arm64.apk" download>立即下载</a>
+    <a class="btn btn-primary" href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.2.8-arm64.apk" download>立即下载</a>
   </div>
 </div>
 
@@ -415,6 +415,7 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
   const FILE = 'DeepSeek-Harness-Move-4.2.8-arm64.apk';
   const RAW = 'https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/' + FILE;
   const PAGES = 'https://mrstudiogame.github.io/dsh-move/dl/' + FILE;
+  const FAST = PAGES; // 主线路：Pages（国内用户实测最快）
   const statusEl = document.getElementById('dlStatus');
   const setStatus = (t) => { if (statusEl) statusEl.textContent = t; };
   const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
@@ -467,8 +468,8 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
       setStatus('微信内不能直接下载：请点右上角 ⋯ →「在浏览器打开」后再点下载。');
       return;
     }
-    setStatus('正在从高速直链开始下载…');
-    go(RAW);
+    setStatus('正在从高速镜像开始下载…');
+    go(FAST);
     // 2.5 秒后若用户仍在页面，后台快测速，给出备用线路提示（不打断下载）
     setTimeout(async () => {
       const results = await Promise.all(ROUTES.map(probe));
