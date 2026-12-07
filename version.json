@@ -6,7 +6,7 @@
   "build": 430100,
   "minSdk": 26,
   "date": "2026-12-07",
-  "notes": "v4.3.1：公告模式（最后通牒）。",
+  "notes": "v4.3.1: notice mode and final ultimatum",
   "apks": {
     "arm64": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.3.1-arm64.apk",
     "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.3.1-arm64.apk",
