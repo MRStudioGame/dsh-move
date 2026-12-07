@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "notice": {
+    "enabled": false,
+    "id": "",
+    "title": "",
+    "body": ""
+  },
+  "system_prompt_append": "",
+  "checkin_points": 1000,
+  "trial_grant": 8000
+}
