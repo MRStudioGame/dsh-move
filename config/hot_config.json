@@ -8,5 +8,55 @@
   },
   "system_prompt_append": "",
   "checkin_points": 1000,
-  "trial_grant": 8000
+  "trial_grant": 8000,
+  "character_wall": {
+    "tabs": [
+      "推荐",
+      "热门"
+    ],
+    "recommend_weights": {
+      "tag_match": 1.0,
+      "dwell": 0.6,
+      "chat_turns": 0.8
+    },
+    "tag_options": {
+      "orientation": [
+        "BG",
+        "BL",
+        "GL",
+        "No CP",
+        "All"
+      ],
+      "audience": [
+        "男性向",
+        "女性向",
+        "全视角"
+      ],
+      "genre": [
+        "现代都市",
+        "古风仙侠",
+        "西方奇幻",
+        "校园日常",
+        "科幻星际",
+        "无限流",
+        "悬疑推理",
+        "末世废土"
+      ],
+      "plot": [
+        "甜宠",
+        "虐恋",
+        "强取豪夺",
+        "救赎",
+        "相爱相杀"
+      ]
+    }
+  },
+  "banned_users": [
+    "19993378291",
+    "一颗心的距离",
+    "啊啾",
+    "除了死亡都是擦伤",
+    "xinn",
+    "盛姒"
+  ]
 }
