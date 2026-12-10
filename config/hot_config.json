@@ -7,7 +7,7 @@
     "body": ""
   },
   "system_prompt_append": "",
-  "checkin_points": 1000,
+  "checkin_points": 100000,
   "trial_grant": 8000,
   "character_wall": {
     "tabs": [
