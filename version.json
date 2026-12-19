@@ -2,23 +2,23 @@
   "app": "DSH-Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.6.6",
-  "build": 460600,
+  "version": "4.6.7",
+  "build": 460700,
   "minSdk": 26,
   "date": "2026-12-19",
-  "notes": "v4.6.6：均衡模型限时免费12小时（云端计时）+ 活动后每条100积分。",
+  "notes": "v4.6.7：界面去除品牌字样 + 均衡免费活动继续。",
   "apks": {
-    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.6-arm64.apk",
-    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.6.6-arm64.apk",
-    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.6-arm64.apk",
-    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.6-arm64.apk",
+    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.7-arm64.apk",
+    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.6.7-arm64.apk",
+    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.7-arm64.apk",
+    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.7-arm64.apk",
     "universal": "https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk",
     "arm64_fast": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.0-arm64.apk",
-    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.6-arm64.apk"
+    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.6.7-arm64.apk"
   },
-  "sha256_arm64": "c87a580a7a70b3adcfd4942827f596bdb2c142d8e099c149d3ec9bb981e3322b",
+  "sha256_arm64": "d082101d1a1d1f2bd8a76d98c88c05c3da793ecc95d2de3e3b39a0119d6dd93b",
   "size_arm64": 65879744,
-  "md5_arm64": "71ee6aeda957738b9796795d27e65ac0",
+  "md5_arm64": "eb6e407506a7bd61504fab4fce162e84",
   "archiveOnly": false,
   "clientUpdateSource": "https://mrstudiogame.github.io/dsh-admin/api/app-version.json"
 }
