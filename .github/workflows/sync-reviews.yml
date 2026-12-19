@@ -1,0 +1,71 @@
+name: Sync Reviews
+
+# v4.7.0：每5分钟把 ntfy 评价队列落盘到 data/reviews.json（官网滚动墙长期存档）
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch reviews from ntfy
+        run: |
+          mkdir -p data
+          python3 - <<'PY'
+          import json, urllib.request, os
+
+          TOPIC = 'dshreview_7f3a9c2e5b1d8406'
+          seen = set()
+          reviews = []
+          taken = []
+          for _ in range(30):
+              try:
+                  r = urllib.request.urlopen('https://ntfy.sh/%s/json?poll=1' % TOPIC, timeout=5)
+                  lines = [l for l in r.read().decode('utf-8','ignore').split('\n') if l.strip()]
+                  if not lines: break
+                  got = 0
+                  for line in lines:
+                      m = json.loads(line)
+                      mid = m.get('id','')
+                      if not mid or mid in seen: continue
+                      seen.add(mid); got += 1
+                      try:
+                          b = json.loads(m['message'])
+                          if b.get('op') == 'takedown' and b.get('reviewId'):
+                              taken.append(b['reviewId'])
+                          elif b.get('op') == 'review' or b.get('reviewId'):
+                              reviews.append(b)
+                      except Exception:
+                          pass
+                  if got == 0: break
+              except Exception:
+                  break
+          # 去重 + 过滤下架 + 按时间倒序（保留最近200条）
+          uniq = {}
+          for r in reviews:
+              uniq[r.get('reviewId','')] = r
+          out = [r for k, r in uniq.items() if k not in taken]
+          out.sort(key=lambda x: x.get('at',0), reverse=True)
+          out = out[:200]
+          with open('data/reviews.json','w',encoding='utf-8') as f:
+              json.dump(out, f, ensure_ascii=False, indent=2)
+          print('reviews', len(out), 'taken', len(taken))
+          PY
+
+      - name: Commit
+        run: |
+          git config user.name "MR Studio"
+          git config user.email "abcdefg1230852@qq.com"
+          git add data/reviews.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync reviews from ntfy"
+            git push
+          fi
