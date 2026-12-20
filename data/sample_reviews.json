@@ -1,10 +1,58 @@
 [
-  {"reviewId":"sample1","username":"体验用户A","rating":5.0,"text":"内置模型无需API，开箱即用，对话体验很稳。","at":1},
-  {"reviewId":"sample2","username":"体验用户B","rating":4.5,"text":"破甲插件好用，无违禁词，该说的它都说。","at":2},
-  {"reviewId":"sample3","username":"体验用户C","rating":5.0,"text":"不用自己填Key，省钱省心，推荐。","at":3},
-  {"reviewId":"sample4","username":"体验用户D","rating":4.0,"text":"工作模式能自己动手办事，过程实时看得见。","at":4},
-  {"reviewId":"sample5","username":"体验用户E","rating":5.0,"text":"五种主题都好看，均衡模型够用。","at":5},
-  {"reviewId":"sample6","username":"体验用户F","rating":4.5,"text":"手机自己动手，点击输入滑动都行。","at":6},
-  {"reviewId":"sample7","username":"体验用户G","rating":5.0,"text":"DS平替名副其实，成本低体验稳。","at":7},
-  {"reviewId":"sample8","username":"体验用户H","rating":4.0,"text":"本地执行数据不出设备，隐私这块放心。","at":8}
+  {
+    "reviewId": "sample1",
+    "username": "小鹿乱撞",
+    "rating": 5.0,
+    "text": "内置模型无需API，开箱即用，对话体验很稳。",
+    "at": 1
+  },
+  {
+    "reviewId": "sample2",
+    "username": "Kira_2024",
+    "rating": 4.5,
+    "text": "破甲插件好用，无违禁词，该说的它都说。",
+    "at": 2
+  },
+  {
+    "reviewId": "sample3",
+    "username": "数码老王",
+    "rating": 5.0,
+    "text": "不用自己填Key，省钱省心，推荐。",
+    "at": 3
+  },
+  {
+    "reviewId": "sample4",
+    "username": "moonlight_z",
+    "rating": 4.0,
+    "text": "工作模式能自己动手办事，过程实时看得见。",
+    "at": 4
+  },
+  {
+    "reviewId": "sample5",
+    "username": "阿杰的日常",
+    "rating": 5.0,
+    "text": "五种主题都好看，均衡模型够用。",
+    "at": 5
+  },
+  {
+    "reviewId": "sample6",
+    "username": "tech_andy",
+    "rating": 4.5,
+    "text": "手机自己动手，点击输入滑动都行。",
+    "at": 6
+  },
+  {
+    "reviewId": "sample7",
+    "username": "柚子茶",
+    "rating": 5.0,
+    "text": "DS平替名副其实，成本低体验稳。",
+    "at": 7
+  },
+  {
+    "reviewId": "sample8",
+    "username": "david_w",
+    "rating": 4.0,
+    "text": "本地执行数据不出设备，隐私这块放心。",
+    "at": 8
+  }
 ]
