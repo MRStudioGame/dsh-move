@@ -115,16 +115,33 @@ section{position:relative;z-index:1}
 </head>
 <body>
 
-<!-- v4.7.5：背景音乐《要抱抱》单曲循环 -->
-<audio id="siteBgm" src="assets/bgm.mp3" loop autoplay preload="auto"></audio>
+<!-- v4.7.6：背景音乐《要抱抱》单曲循环 + 悬浮开关 -->
+<audio id="siteBgm" src="assets/bgm.mp3" loop preload="auto"></audio>
+<button id="bgmToggle" aria-label="背景音乐开关" title="点击播放/暂停背景音乐" style="position:fixed;right:18px;bottom:20px;z-index:9999;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#ff8fc0,#ff3d86);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 20px rgba(255,61,134,.45);display:flex;align-items:center;justify-content:center;animation:bgmPulse 2s infinite">🎵</button>
+<style>
+@keyframes bgmPulse{0%,100%{box-shadow:0 6px 20px rgba(255,61,134,.45)}50%{box-shadow:0 6px 28px rgba(255,61,134,.75)}}
+#bgmToggle.playing{animation:none}
+</style>
 <script>
 (function(){
-  var a=document.getElementById('siteBgm');if(!a)return;
-  a.volume=0.35;
-  // 浏览器可能拦截自动播放，首次交互后启动
-  var start=function(){a.play().catch(function(){});document.removeEventListener('click',start);document.removeEventListener('touchstart',start);};
-  document.addEventListener('click',start);document.addEventListener('touchstart',start);
-  a.play().catch(function(){});
+  var a=document.getElementById('siteBgm'),btn=document.getElementById('bgmToggle');
+  if(!a||!btn)return;
+  a.volume=0.4;
+  var playing=false;
+  function setBtn(){btn.textContent=playing?'🎵':'🔇';btn.classList.toggle('playing',playing);}
+  function play(){a.play().then(function(){playing=true;setBtn();}).catch(function(){playing=false;setBtn();});}
+  // 多次尝试自动播放（浏览器策略：需用户交互）
+  play();
+  setTimeout(play,600);setTimeout(play,1500);
+  ['click','touchstart','keydown','scroll'].forEach(function(ev){
+    document.addEventListener(ev,function once(){if(!playing)play();document.removeEventListener(ev,once);},{passive:true});
+  });
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(playing){a.pause();playing=false;setBtn();}
+    else{play();}
+  });
+  setBtn();
 })();
 </script>
 
