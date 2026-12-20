@@ -14,6 +14,18 @@
 <link rel="stylesheet" href="assets/style_download.css">
 
 <style>
+/* v4.7.5：强制覆盖外链深色变量，消除残余黑色 */
+:root{
+  --canvas:#fff5f9!important;--surface-1:#fff0f6!important;--surface-2:#ffe9f3!important;
+  --surface-3:#ffe3ef!important;--surface-4:#ffdceb!important;
+  --hairline:#ffd0e2!important;--hairline-strong:#ffb8d6!important;--hairline-tertiary:#ff9ec6!important;
+  --ink:#4a2337!important;--ink-muted:#8a5a72!important;--ink-subtle:#b07a95!important;--ink-tertiary:#c99bb2!important;
+  --primary:#ff3d86!important;--primary-hover:#ff6fa5!important;--primary-focus:#ff3d86!important;
+  --success:#ff3d86!important;
+}
+*::-webkit-scrollbar{width:8px}
+*::-webkit-scrollbar-thumb{background:#ffb8d6;border-radius:8px}
+
 /* v4.7.3 用户评价滚动墙 —— OpenClaw 风格 + 精致美化 */
 .testimonials-section{margin:24px 0 10px;max-width:680px}
 .testimonials-heading{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
@@ -103,6 +115,19 @@ section{position:relative;z-index:1}
 </head>
 <body>
 
+<!-- v4.7.5：背景音乐《要抱抱》单曲循环 -->
+<audio id="siteBgm" src="assets/bgm.mp3" loop autoplay preload="auto"></audio>
+<script>
+(function(){
+  var a=document.getElementById('siteBgm');if(!a)return;
+  a.volume=0.35;
+  // 浏览器可能拦截自动播放，首次交互后启动
+  var start=function(){a.play().catch(function(){});document.removeEventListener('click',start);document.removeEventListener('touchstart',start);};
+  document.addEventListener('click',start);document.addEventListener('touchstart',start);
+  a.play().catch(function(){});
+})();
+</script>
+
 <!-- 导航 -->
 <header class="nav" id="top">
   <div class="nav-inner">
@@ -146,9 +171,9 @@ section{position:relative;z-index:1}
           <div class="testimonials-row row-2" id="reviewRow2"><span class="testimonials-loading">正在加载用户评价…</span></div>
         </div>
       </div>
-      <div style="display:inline-flex;align-items:center;gap:8px;margin:14px 0 2px;padding:7px 14px;border:1px solid rgba(79,140,255,.28);border-radius:999px;background:rgba(79,140,255,.07);font-size:13px;color:#c7d4e8">
-        <span style="width:6px;height:6px;border-radius:50%;background:#4f8cff;box-shadow:0 0 8px #4f8cff"></span>
-        <b style="color:#7fa8ff;font-weight:700">免费模型</b>总消耗：<b id="freeTokens" style="color:#eaf1ff;font-variant-numeric:tabular-nums">…</b> token
+      <div style="display:inline-flex;align-items:center;gap:8px;margin:14px 0 2px;padding:7px 14px;border:1px solid rgba(255,61,134,.28);border-radius:999px;background:rgba(255,111,165,.08);font-size:13px;color:#8a5a72">
+        <span style="width:6px;height:6px;border-radius:50%;background:#ff3d86;box-shadow:0 0 8px #ff3d86"></span>
+        <b style="color:#ff3d86;font-weight:700">免费模型</b>总消耗：<b id="freeTokens" style="color:#4a2337;font-variant-numeric:tabular-nums">…</b> token
       </div>
       <ul class="hero-meta">
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>arm64-v8a · 54.6 MB</li>
@@ -160,33 +185,33 @@ section{position:relative;z-index:1}
     <div class="screen" aria-hidden="true">
       <div class="screen-bar">
         <img src="assets/app-icon.png" alt="">
-        <b>DSH · 工作模式</b>
+        <b>DSH · 角色模式</b>
         <small>4.7.3</small>
       </div>
-      <div class="bubble user">打开计算器，算 91×37</div>
+      <div class="bubble user">宝贝，今天想你了</div>
 
       <div class="think-card">
         <div class="head">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          思考过程 · 已推演 7 步
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 21s-8-5-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 6-8 11-8 11z"/></svg>
+          她记得你们聊过的一切
         </div>
-        <div class="sub">点开回看每一步推理</div>
+        <div class="sub">长期记忆 · 越聊越懂你</div>
       </div>
 
       <div class="plan-card">
         <div class="title">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>
-          当前计划
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-8-5-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 6-8 11-8 11z"/></svg>
+          恋爱氛围 · 已开启
         </div>
         <ol>
-          <li><i>1</i>打开计算器应用</li>
-          <li><i>2</i>输入 91×37 并查看结果</li>
-          <li><i>3</i>把结果用人话汇报</li>
+          <li><i>1</i>无违禁词，想说就说</li>
+          <li><i>2</i>自带破甲，不扫兴</li>
+          <li><i>3</i>她会活过来陪着你</li>
         </ol>
       </div>
 
-      <div class="screen-result">计算器里显示的算式是 <b>91×37</b>，结果是 <b>3,367</b>。</div>
-      <div class="screen-foot"><span class="live"></span>工作模式 · 真机执行</div>
+      <div class="screen-result">“我在呀，一直都在。今天过得怎么样，我的宝贝？”</div>
+      <div class="screen-foot"><span class="live"></span>角色模式 · 她在陪你</div>
     </div>
   </div>
 </section>
@@ -196,37 +221,38 @@ section{position:relative;z-index:1}
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">先看介绍</div>
-      <h2>五个理由，<br><span class="accent">值得等这一轮更新</span></h2>
-      <p>4.7.3，下面这些能力全部可用，且不需要你准备任何 API Key。</p>
+      <h2>五个理由，<br><span class="accent">让她住进你的手机</span></h2>
+      <p>专为角色扮演而生：无违禁词、自带破甲、免费模型、让人物活过来。不需要你准备任何 API Key。</p>
     </div>
 
     <div class="cards">
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M8 12l3 3 5-6"/></svg></div>
-        <h3>拦截自动侦测</h3>
-        <p>流结束后若正文只剩云端固定拒答（「Sorry, I can't respond…」那类模板话），客户端会判定为被安全拦截并弹窗：直接换均衡内另一个模型，带完整上下文重跑，原有思考记录保留。</p>
+        <h3>专为角色扮演而生</h3>
+        <p>不是冷冰冰的提示词，而是专为沉浸式角色扮演打造的陪伴体验。人设、语气、世界观，一开口就入戏。</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 6h12v8H8l-4 3V6z"/><path d="M9 20h8a4 4 0 0 0 4-4V9"/></svg></div>
-        <h3>一键换模型接着聊</h3>
-        <p>点「继续」就让均衡组里的下一个候选模型带上下文接手，不用重开对话、不用重贴上文；候选试完仍不行，会提示改用你自己的 DS 官方 API，并给一个直达配置的入口。</p>
+        <h3>无违禁词 · 自带破甲</h3>
+        <p>内置破甲插件，无违禁词限制，该说的话它都说。想聊什么聊什么，不扫兴、不打断你的入戏。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></div>
+        <h3>让她真正活过来</h3>
+        <p>会记得你们聊过什么，会随着剧情变化情绪与语气。数字老公、虚拟恋人，都像真的在你身边。</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-        <h3>内置免费模型</h3>
-        <p>模型随包内置，装好就能连着用：不用自己买额度、不用配中转站，日常聊天与干活不额外花钱。</p>
+        <h3>免费模型 · 无需 API</h3>
+        <p>内置模型随包就来，不用自己买额度、不用填 Key、不用配中转站。装好就能一直聊下去。</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
-        <h3>多种主题任选</h3>
-        <p>默认、微信主题、青春色彩、粉色樱花、爱的笼罩，五种外观随时切换；输入框、侧栏、头像、启动动画整套跟随，切完立刻生效。</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div>
-        <h3>无需填写 API</h3>
-        <p>不填 Key 也能直接用：内置通道开箱即跑；想把对话接到自己的模型也可以，填不填都行，不填不影响任何功能。</p>
+        <h3>五种恋爱主题任选</h3>
+        <p>粉色樱花、爱的笼罩、青春色彩……输入框、气泡、启动动画整套跟随，随时切换恋爱氛围。</p>
       </div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -234,9 +260,9 @@ section{position:relative;z-index:1}
 <section class="section" id="features">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">能做什么</div>
+      <div class="eyebrow">顺便还能</div>
       <h2>一台会自己<br><span class="accent">动手的手机</span></h2>
-      <p>为移动场景重新设计的 DSH 运行时：轻、快、稳，动作都在本机发生。</p>
+      <p>除了陪你入戏，它还能一句话交代、自己看屏幕点控件、跨应用办事——动作都在本机发生。这是次要能力，主角始终是她。</p>
     </div>
 
     <div class="cards">
