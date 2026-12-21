@@ -982,5 +982,93 @@
     "text": "角色扮演太上头了，一不小心就聊了一下午",
     "at": 123,
     "sample": true
+  },
+  {
+    "reviewId": "sample1",
+    "username": "小鹿乱撞",
+    "rating": 5.0,
+    "text": "内置模型无需API，开箱即用，对话体验很稳。",
+    "at": 1,
+    "sample": true
+  },
+  {
+    "reviewId": "sample2",
+    "username": "Kira_2024",
+    "rating": 4.5,
+    "text": "破甲插件好用，无违禁词，该说的它都说。",
+    "at": 2,
+    "sample": true
+  },
+  {
+    "reviewId": "sample3",
+    "username": "数码老王",
+    "rating": 5.0,
+    "text": "不用自己填Key，省钱省心，推荐。",
+    "at": 3,
+    "sample": true
+  },
+  {
+    "reviewId": "sample4",
+    "username": "moonlight_z",
+    "rating": 4.0,
+    "text": "工作模式能自己动手办事，过程实时看得见。",
+    "at": 4,
+    "sample": true
+  },
+  {
+    "reviewId": "sample5",
+    "username": "阿杰的日常",
+    "rating": 5.0,
+    "text": "五种主题都好看，均衡模型够用。",
+    "at": 5,
+    "sample": true
+  },
+  {
+    "reviewId": "sample6",
+    "username": "tech_andy",
+    "rating": 4.5,
+    "text": "手机自己动手，点击输入滑动都行。",
+    "at": 6,
+    "sample": true
+  },
+  {
+    "reviewId": "sample7",
+    "username": "柚子茶",
+    "rating": 5.0,
+    "text": "DS平替名副其实，成本低体验稳。",
+    "at": 7,
+    "sample": true
+  },
+  {
+    "reviewId": "sample8",
+    "username": "david_w",
+    "rating": 4.0,
+    "text": "本地执行数据不出设备，隐私这块放心。",
+    "at": 8,
+    "sample": true
+  },
+  {
+    "reviewId": "sample9",
+    "username": "樱桃🍒",
+    "rating": 5.0,
+    "text": "我老公有救了",
+    "at": 9,
+    "sample": true
+  },
+  {
+    "reviewId": "sample10",
+    "username": "ttt",
+    "rating": 5.0,
+    "text": "老大好好啊，不用API就能玩",
+    "at": 10,
+    "sample": true
+  },
+  {
+    "reviewId": "sample11",
+    "username": "忘乐",
+    "rating": 5.0,
+    "text": "好喜欢啊，可以玩角色扮演",
+    "at": 11,
+    "sample": true
   }
 ]

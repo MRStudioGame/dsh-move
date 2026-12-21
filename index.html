@@ -718,14 +718,14 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
             .then(samp => {
               const samples = Array.isArray(samp) ? samp : [];
               const all = real.concat(samples);
-              render(all.slice(0, 24));
-            }).catch(() => render(real.slice(0, 24)));
-        }).catch(() => render(live.reverse().filter(r => !taken.includes(r.reviewId)).slice(0, 24)));
+              render(all.slice(0, 9999));
+            }).catch(() => render(real.slice(0, 9999)));
+        }).catch(() => render(live.reverse().filter(r => !taken.includes(r.reviewId)).slice(0, 9999)));
     })
     .catch(() => {
       fetch('data/reviews.json?t=' + Date.now(), { cache: 'no-store' })
         .then(r => r.ok ? r.json() : null)
-        .then(d => { if (Array.isArray(d)) render(d.slice(0, 24)); })
+        .then(d => { if (Array.isArray(d)) render(d.slice(0, 9999)); })
         .catch(() => {});
     });
 })();
