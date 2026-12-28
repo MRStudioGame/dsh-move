@@ -634,32 +634,33 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
 
   // v4.9.7b：多线路聚合 + 多线程分段。默认 12 段，段按线路轮询分配，
   // 同一条线路被限速时用其他线路的余量补上；每段失败自动换线路重试 3 次。
-  async function multiDownload(lanes, name, alt) {
-    const list = Array.isArray(lanes) ? lanes : [{ name: name, url: lanes }];
-    const failover = (Array.isArray(alt) && alt.length) ? alt.map(x => x.url) : list.map(x => x.url);
-    // v4.9.9：实测同一线路下 6 线程聚合 1.76 MB/s、12 线程反而只有 1.14 MB/s
+  // ===== v4.9.9：单线路 6 线程分段；7 秒无进展 或 15 秒均速低于 0.15 MB/s 就立刻中止，
+  // 由外层换下一条线路重试（大包单连接实测只有 0.01~0.07 MB/s，6 线程聚合可到 1.7 MB/s）。=====
+  async function multiDownload(name, url) {
+    // 实测同一线路下 6 线程聚合 1.76 MB/s、12 线程反而只有 1.14 MB/s
     // （浏览器同域并发有限，线程越多互相拖），所以固定 6 段，小包 4 段。
     const n = totalSize > 24 * 1048576 ? 6 : 4;
     const chunk = Math.ceil(totalSize / n);
     const parts = new Array(n);
     let got = 0;
     let lastGot = 0;
-    let lastMoveAt = performance.now();
     const t0 = performance.now();
+    let lastMoveAt = t0;
     const tick = () => {
       const sec = (performance.now() - t0) / 1000;
+      if (got > lastGot) { lastGot = got; lastMoveAt = performance.now(); }
       const mb = got / 1048576;
       const sp = sec > 0.5 ? mb / sec : 0;
-      if (got > lastGot) { lastGot = got; lastMoveAt = performance.now(); }
       setStatus('正在下载 · ' + mb.toFixed(1) + ' / ' + (totalSize / 1048576).toFixed(1) + ' MB · '
-        + sp.toFixed(2) + ' MB/s（' + name + '，' + n + ' 线程并行）');
+        + sp.toFixed(2) + ' MB/s（' + name + '，' + n + ' 线程）');
     };
     const ctrl = new AbortController();
-    // v4.9.9：15 秒没有任何字节增长就判定卡死，立刻中止并回退到原生下载，
-    // 避免出现「页面不动、用户以为坏了」。
-    const stallTimer = setInterval(() => {
-      if (performance.now() - lastMoveAt > 15000) { try { ctrl.abort(); } catch (e) {} }
-    }, 3000);
+    const guard = setInterval(() => {
+      const now = performance.now();
+      const sec = (now - t0) / 1000;
+      if (now - lastMoveAt > 7000) { try { ctrl.abort(); } catch (e) {} return; }
+      if (sec > 15 && got / sec < 0.15 * 1048576) { try { ctrl.abort(); } catch (e) {} }
+    }, 1000);
     const jobs = [];
     for (let i = 0; i < n; i++) {
       const s = i * chunk;
@@ -667,12 +668,10 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
       if (s > e) { parts[i] = new Blob([]); continue; }
       jobs.push((async () => {
         let lastErr = null;
-        for (let attempt = 0; attempt < 3; attempt++) {
-          // 首次只用主线路；失败后换备用线路重试，避免多线路同时并发被浏览器限流。
-          const lane = attempt === 0 ? list[0].url : (failover[attempt] || list[0].url);
+        for (let attempt = 0; attempt < 2; attempt++) {
           let added = 0;
           try {
-            const res = await fetch(lane, { cache: 'no-store', headers: { Range: 'bytes=' + s + '-' + e }, signal: ctrl.signal });
+            const res = await fetch(url, { cache: 'no-store', headers: { Range: 'bytes=' + s + '-' + e }, signal: ctrl.signal });
             if (!res.ok && res.status !== 206) throw new Error('http ' + res.status);
             const reader = res.body.getReader();
             const buf = [];
@@ -697,25 +696,38 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
     try {
       await Promise.all(jobs);
     } finally {
-      clearInterval(stallTimer);
+      clearInterval(guard);
     }
     if (got < totalSize * 0.98) throw new Error('incomplete');
     const blob = new Blob(parts);
     setStatus('下载完成（' + (totalSize / 1048576).toFixed(1) + ' MB），正在保存…');
-    const url = URL.createObjectURL(blob);
+    const blobUrl = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = FILE;
+    a.href = blobUrl; a.download = FILE;
     document.body.appendChild(a); a.click();
-    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 60000);
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(blobUrl); }, 60000);
     if (statusEl) {
       statusEl.textContent = '下载完成（' + (totalSize / 1048576).toFixed(1) + ' MB）。若没有自动保存，点下面按钮保存：';
       const a2 = document.createElement('a');
-      a2.href = url; a2.download = FILE;
+      a2.href = blobUrl; a2.download = FILE;
       a2.textContent = '保存安装包 ' + FILE;
       a2.style.cssText = 'display:inline-block;margin-top:8px;padding:9px 16px;border-radius:12px;background:#ff6fa5;color:#fff;font-weight:700;text-decoration:none';
       statusEl.appendChild(document.createElement('br'));
       statusEl.appendChild(a2);
     }
+  }
+
+  // v4.9.9：线路按实测经验排序（代理最快、镜像最慢），不再每次点都先花 2 秒测速；
+  // 直接开下，7 秒没进展就换下一条，用户看不到「空白等待」。
+  function preferredOrder() {
+    const pr = ['高速代理', '备用代理', '官方镜像', 'GitHub 直连'];
+    const out = [];
+    pr.forEach(function (nm) {
+      const r = ROUTES.filter(function (x) { return x.name === nm; })[0];
+      if (r) out.push(r);
+    });
+    ROUTES.forEach(function (r) { if (out.indexOf(r) < 0) out.push(r); });
+    return out;
   }
 
   async function startDownload(fallbackUrl, force) {
@@ -725,35 +737,23 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
     }
     if (busy) return;
     busy = true;
-    setStatus('正在挑选线路，马上开始多线程下载…');
-    // v4.9.9：6 个分片全部打「同一条线路」——浏览器同域并发有限，
-    // 4 条线路混着并发会把队列塞满（实测卡死）。线路只作失败备用，依次换线重试。
-    let base = FALLBACK, name = '默认线路';
-    let lanes = ROUTES.slice();
-    try {
-      const rs = await Promise.all(ROUTES.map(probe));
-      const okRoutes = rs.filter(r => r.ok).sort((a, b) => b.kbps - a.kbps).map(r => r.route);
-      if (okRoutes.length) {
-        base = okRoutes[0].url;
-        name = okRoutes[0].name;
-        lanes = okRoutes.concat(ROUTES.filter(r => !okRoutes.some(o => o.url === r.url)));
-      }
-    } catch (e) {}
-    if (force && fallbackUrl) {
-      base = fallbackUrl;
-      name = '指定线路';
-      lanes = [{ name: name, url: base }].concat(ROUTES.filter(r => r.url !== base));
-    } else if (!lanes.length) {
-      lanes = [{ name: name, url: base }];
+    if (!totalSize) { setStatus('正在开始下载…'); go(force && fallbackUrl ? fallbackUrl : FALLBACK); busy = false; return; }
+    const queue = [];
+    const seen = {};
+    const push = function (r) { if (r && r.url && !seen[r.url]) { seen[r.url] = 1; queue.push(r); } };
+    if (force && fallbackUrl) push({ name: '你选的线路', url: fallbackUrl });
+    preferredOrder().forEach(push);
+    for (let i = 0; i < queue.length; i++) {
+      const r = queue[i];
+      setStatus('正在从「' + r.name + '」下载…（线路 ' + (i + 1) + '/' + queue.length + '）');
+      try {
+        await multiDownload(r.name, r.url);
+        busy = false;
+        return;
+      } catch (e) {}
     }
-    if (!totalSize) { setStatus('正在从「' + name + '」开始下载…'); go(base); busy = false; return; }
-    try {
-      setStatus('已选「' + name + '」，开始并行下载…');
-      await multiDownload([{ name: name, url: base }], name, lanes);
-    } catch (e) {
-      setStatus('并行下载不可用，改用浏览器直接下载…');
-      go(base);
-    }
+    setStatus('这几条线路都没跑起来，改用浏览器直接下载…');
+    go(force && fallbackUrl ? fallbackUrl : FALLBACK);
     busy = false;
   }
 
