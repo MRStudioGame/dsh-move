@@ -708,12 +708,17 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
     if (busy) return;
     busy = true;
     setStatus('正在选择最快线路…');
-    // v4.9.7b：普通下载自动取「最快的 3 条线路」聚合；点底部线路按钮时只用该线路
-    let lanes = [];
+    // v4.9.7c：不依赖测速探测（Pages/raw 的 Range 预检常被 CORS 拦掉，
+    // 探测全失败就会退回单线路）。直接拿全部线路做聚合，哪条不通由分段
+    // 失败自动换线兜住；测速只用来把快的排前面。
+    let lanes = ROUTES.slice();
     try {
       const rs = await Promise.all(ROUTES.map(probe));
-      const good = rs.filter(r => r.ok).sort((a, b) => b.kbps - a.kbps);
-      lanes = good.slice(0, 3).map(r => r.route);
+      const okRoutes = rs.filter(r => r.ok).sort((a, b) => b.kbps - a.kbps).map(r => r.route);
+      if (okRoutes.length) {
+        const rest = ROUTES.filter(r => !okRoutes.some(o => o.url === r.url));
+        lanes = okRoutes.concat(rest);
+      }
     } catch (e) {}
     let base, name;
     if (force && fallbackUrl) {
