@@ -190,7 +190,7 @@ section{position:relative;z-index:1}
       </div>
       <div style="display:inline-flex;align-items:center;gap:8px;margin:14px 0 2px;padding:7px 14px;border:1px solid rgba(255,61,134,.28);border-radius:999px;background:rgba(255,111,165,.08);font-size:13px;color:#8a5a72">
         <span style="width:6px;height:6px;border-radius:50%;background:#ff3d86;box-shadow:0 0 8px #ff3d86"></span>
-        <b style="color:#ff3d86;font-weight:700">免费模型</b>总消耗：<b id="freeTokens" style="color:#4a2337;font-variant-numeric:tabular-nums">…</b> token
+        <b style="color:#ff3d86;font-weight:700">免费模型</b>总消耗：<b id="freeTokens" title="只统计各设备近 12 小时内上报的使用量；没有人上报时显示「暂无数据」" style="color:#4a2337;font-variant-numeric:tabular-nums">…</b> token
       </div>
       <ul class="hero-meta">
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>arm64-v8a · 46.2 MB</li>
@@ -405,9 +405,37 @@ section{position:relative;z-index:1}
     <div class="log">
 <div class="log-row">
 <div class="log-meta">
+<div class="ver">v4.9.9</div>
+<span class="date">2026-12-28</span>
+<span class="badge">最新</span>
+</div>
+<div class="log-body">
+<ul>
+<li>「均衡」通道请求改成 60 秒窗口内每秒发一个，谁先成功就用谁，其余立刻取消——免费模型被挤爆时更快拿到回复。</li>
+<li>等待提示与「重新发送」阈值从 30 秒放宽到 60 秒，不再过早打断你。</li>
+<li>不再因为云端有新版本就强制升级：提示里直接给出当前版本和两个更新入口。</li>
+<li>官网下载主按钮改为 6 线程并行分段，卡住自动换线路、再不行回退浏览器直接下载。</li>
+</ul>
+</div>
+</div>
+<div class="log-row">
+<div class="log-meta">
+<div class="ver">v4.9.8</div>
+<span class="date">2026-12-28</span>
+<span class="badge">上一版本</span>
+</div>
+<div class="log-body">
+<ul>
+<li>修复偶发「这块没画出来 / Null check operator used on a null value」：出错的界面块会自动重画，占位块同时标出出错源码位置。</li>
+<li>聊天页读取全局服务改为空值安全，不再强解包。</li>
+</ul>
+</div>
+</div>
+<div class="log-row">
+<div class="log-meta">
 <div class="ver">v4.7.6</div>
 <span class="date">2026-12-01</span>
-<span class="badge">上一版本</span>
+<span class="badge">更早</span>
 </div>
 <div class="log-body">
 <ul>
@@ -534,7 +562,7 @@ section{position:relative;z-index:1}
   try{
     const el=document.getElementById('freeTokens'); if(!el)return;
     const r=await fetch('https://ntfy.sh/dshusage_5b2e8a91c4f70d63/json?poll=1',{cache:'no-store'});
-    if(!r.ok){el.textContent='统计中';return}
+    if(!r.ok){el.textContent='暂无数据';return}
     const t=await r.text(); let best=0;
     for(const line of t.split('\n')){
       if(!line.trim())continue;
@@ -542,8 +570,8 @@ section{position:relative;z-index:1}
       let b;try{b=JSON.parse(m.message||'{}')}catch(e){continue}
       if(b.totalAll&&b.totalAll>best)best=Number(b.totalAll)||0;
     }
-    el.textContent = best>0 ? best.toLocaleString() : '统计中';
-  }catch(e){const el=document.getElementById('freeTokens');if(el)el.textContent='统计中'}
+    el.textContent = best>0 ? best.toLocaleString() : '暂无数据';
+  }catch(e){const el=document.getElementById('freeTokens');if(el)el.textContent='暂无数据'}
 })();
 // 导航滚动态（仅调整底边对比，不加阴影/模糊）
 const nav = document.querySelector('.nav');
