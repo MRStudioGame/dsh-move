@@ -2,22 +2,22 @@
   "app": "DSH-Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.14",
-  "build": 490914,
+  "version": "4.9.15",
+  "build": 490915,
   "minSdk": 26,
   "date": "2026-12-29",
-  "notes": "v4.9.14：接着上一版以用户视角连走五轮，补掉一个最影响观感的问题。①登录弹窗里点「先以游客身份浏览」，以前等于点取消——只回到聊天页，插件市场、工作区文件、积分明细这些页面一个都进不去；现在这个按钮被当成明确选择，只读页面直接放行，实测插件市场、工作区文件、积分明细都能正常打开。②写操作（比如发消息）仍然照旧拦截，游客不会误改数据、误耗积分。③4.9.13 的修复全部保留：侧栏 12 个入口点了能正常进入；4.9.12 的游客打字不丢、毕业弹窗先关窗再发奖；4.9.11 的中文环境输入框不再是灰块。",
+  "notes": "v4.9.15：以用户视角继续连走五轮，修掉英文模式的漏译。①切到 English 后，顶栏会话标题、模型名「均衡」、底部权限档位、活动倒计时以前仍是中文，现在分别显示 New chat / Balanced / Ask on risk / Ends in …，首屏九项文案实测全英文。②模型选择列表、模型设置页、积分明细里的「均衡」也一并显示为 Balanced。③4.9.14 的游客浏览放行、4.9.13 的侧栏入口可点、4.9.12 的输入不丢、4.9.11 的输入框灰块修复全部保留。",
   "apks": {
-    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.14-arm64.apk",
-    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.14-arm64.apk",
-    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.14-arm64.apk",
-    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.14-arm64.apk",
+    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.15-arm64.apk",
+    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.15-arm64.apk",
+    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.15-arm64.apk",
+    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.15-arm64.apk",
     "universal": "https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk",
-    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.14-arm64.apk"
+    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.15-arm64.apk"
   },
-  "sha256_arm64": "c7ddc26dda1f13df26f3306edd3045ff4418e09166f8740b82f8dfa36eb9a48f",
-  "size_arm64": 47958549,
-  "md5_arm64": "fd0c27dc49beb8a88fc92993303b0eef",
+  "sha256_arm64": "a79eddb88b7a1501650fd1b4a5ba9fca217c96f15d937e77cb76833cfab01b85",
+  "size_arm64": 47958905,
+  "md5_arm64": "0cccd3e56b06a03628c630ab555822cd",
   "archiveOnly": false,
   "clientUpdateSource": "https://mrstudiogame.github.io/dsh-admin/api/app-version.json"
 }
