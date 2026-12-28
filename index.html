@@ -644,7 +644,15 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
     a.href = url; a.download = FILE;
     document.body.appendChild(a); a.click();
     setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 60000);
-    setStatus('已下载完成：' + FILE + '。若没弹出保存提示，请再点一次下载按钮。');
+    if (statusEl) {
+      statusEl.textContent = '下载完成（' + (totalSize / 1048576).toFixed(1) + ' MB）。若没有自动保存，点下面按钮保存：';
+      const a2 = document.createElement('a');
+      a2.href = url; a2.download = FILE;
+      a2.textContent = '保存安装包 ' + FILE;
+      a2.style.cssText = 'display:inline-block;margin-top:8px;padding:9px 16px;border-radius:12px;background:#ff6fa5;color:#fff;font-weight:700;text-decoration:none';
+      statusEl.appendChild(document.createElement('br'));
+      statusEl.appendChild(a2);
+    }
   }
 
   async function startDownload(fallbackUrl) {
