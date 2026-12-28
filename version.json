@@ -2,22 +2,22 @@
   "app": "DSH-Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.10",
-  "build": 490910,
+  "version": "4.9.11",
+  "build": 490911,
   "minSdk": 26,
   "date": "2026-12-28",
-  "notes": "v4.9.10：新增启动守卫——服务没备好时先显示准备页，任何页面都不再在空服务上构建，从源头消掉一类「这块没画出来 / Null check operator」；启动初始化改为服务对象先挂载、15 个模块逐项容错，单个模块失败只丢那一项功能；崩溃占位会把完整堆栈写进本地调试日志并显示最外层框架函数名，便于定位。",
+  "notes": "v4.9.11：修掉聊天页输入框变灰块「这块没画出来 / Null check operator used on a null value」。根因是应用只声明了中文/英文语言列表，却没给多语言资源，中文环境下系统本地化资源没能装载，输入框构建时强解包空值直接抛异常。现已内建不挑语言的本地化代理，中文环境输入框恢复正常，不再变灰块、不再反复重画。另修正启动守卫一处恒为假的判断，服务未就绪时准备页现在真的会生效。",
   "apks": {
-    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.10-arm64.apk",
-    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.10-arm64.apk",
-    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.10-arm64.apk",
-    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.10-arm64.apk",
+    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.11-arm64.apk",
+    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.11-arm64.apk",
+    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.11-arm64.apk",
+    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.11-arm64.apk",
     "universal": "https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk",
-    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.10-arm64.apk"
+    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.11-arm64.apk"
   },
-  "sha256_arm64": "9c2b207ae6cf4ace8eec2b94e64b004bd9e67f6eff3f319878325273f4d3f1fd",
-  "size_arm64": 48484977,
-  "md5_arm64": "d53598e8a83b4bc2256d26e16091acfa",
+  "sha256_arm64": "7de60f68e398f28fd9736225376706e85e40b0e54f96507398f281d57ad9641c",
+  "size_arm64": 48495081,
+  "md5_arm64": "3b1d47797c2b01affb1bacd38c7b50ac",
   "archiveOnly": false,
   "clientUpdateSource": "https://mrstudiogame.github.io/dsh-admin/api/app-version.json"
 }
