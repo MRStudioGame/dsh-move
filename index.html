@@ -344,7 +344,7 @@ section{position:relative;z-index:1}
     <div style="margin:0 0 22px;padding:18px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)">
       <div style="font-size:17px;font-weight:700;letter-spacing:.2px">4.9.8</div>
       <div style="margin-top:8px;font-size:14px;line-height:1.7;opacity:.78">
-        4.9.8 修复偶发「这块没画出来 / Null check operator used on a null value」：出错的界面块会自动重画成正常界面（不用再退出重进），占位块里同时标出出错源码位置（文件:行）；聊天页读全局服务不再强解包三选一——继续等待 / 切换网络 / 重新发送；语言切换真实生效（简中 / English），选英语后首启与主界面文案全部变英文；「均衡」图标固定不随底层模型变化。工作模式入口保持隐藏，其余菜单与功能未改动。
+        4.9.8 修复偶发「这块没画出来 / Null check operator used on a null value」：出错的界面块会自动重画成正常界面（不用再退出重进），占位块里同时标出出错源码位置（文件:行）；聊天页读取全局服务改为空值安全，不再强解包。4.9.7 的改进全部保留：等待超时弹窗三选一——继续等待 / 切换网络 / 重新发送；语言切换真实生效（简中 / English），选英语后首启与主界面文案全部变英文；「均衡」图标固定不随底层模型变化。工作模式入口保持隐藏，其余菜单与功能未改动。
       </div>
     </div>
 
