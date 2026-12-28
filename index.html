@@ -549,32 +549,36 @@ section{position:relative;z-index:1}
 const nav = document.querySelector('.nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24), {passive: true});
 
-// ===== 4.8.7：修复下载线路双重嵌套bug，只用 gh-proxy 主线路 + Pages 官方镜像 =====
+// ===== v4.9.6：多线路测速 + 多线程分段下载（单连接约 1MB/s，并行可到 5-8MB/s） =====
 (function () {
   const FILE = 'DeepSeek-Harness-Move-4.9.6-arm64.apk';
   const RAW = 'https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/' + FILE;
   const PAGES = 'https://mrstudiogame.github.io/dsh-move/dl/' + FILE;
-  const FALLBACK = RAW;
+  const FALLBACK = PAGES;
   const statusEl = document.getElementById('dlStatus');
   const setStatus = (t) => { if (statusEl) statusEl.textContent = t; };
   const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
-  // gh-proxy 主线路实测最快稳定；Pages 官方镜像兜底；去掉双重代理/坏CDN
   const ROUTES = [
-    { name: '高速直链', url: RAW },
-    { name: '官方镜像', url: PAGES }
+    { name: '官方镜像', url: PAGES },
+    { name: 'GitHub 直连', url: 'https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/' + FILE },
+    { name: '高速代理', url: RAW },
+    { name: '备用代理', url: 'https://ghproxy.net/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/' + FILE }
   ];
-  const SAMPLE = 32 * 1024;
+  const SAMPLE = 64 * 1024;
+  let totalSize = 0;
+  let busy = false;
 
   async function probe(route) {
     const t0 = performance.now();
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 2500);
+    const timer = setTimeout(() => ctrl.abort(), 3000);
     let bytes = 0;
     try {
       const res = await fetch(route.url, {
         cache: 'no-store', headers: { Range: 'bytes=0-' + (SAMPLE - 1) }, signal: ctrl.signal
       });
       if (!res.ok && res.status !== 206) throw new Error('http ' + res.status);
+      if (!res.body || !res.body.getReader) throw new Error('no stream');
       const reader = res.body.getReader();
       while (bytes < SAMPLE) {
         const step = await reader.read();
@@ -584,11 +588,11 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
       try { await reader.cancel(); } catch (e) {}
     } catch (e) {
       clearTimeout(timer);
-      return { route, mbps: 0, ok: false };
+      return { route, kbps: 0, ok: false };
     }
     clearTimeout(timer);
     const sec = (performance.now() - t0) / 1000;
-    return { route, mbps: sec > 0 ? (bytes * 8 / 1e6) / sec : 0, ok: bytes > 0 };
+    return { route, kbps: sec > 0 ? (bytes / 1024) / sec : 0, ok: bytes > 0 };
   }
 
   function go(url) {
@@ -598,26 +602,76 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
     setTimeout(() => a.remove(), 0);
   }
 
-  // 先并行快测速（2.5s 超时），选当前网络最快且可达的线路触发下载；
-  // 全部不可达时兜底 raw 直链。浏览器原生下载不受 CORS 限制。
+  async function multiDownload(base, name) {
+    const n = totalSize > 24 * 1048576 ? 8 : 4;
+    const chunk = Math.ceil(totalSize / n);
+    const parts = new Array(n);
+    let got = 0;
+    const t0 = performance.now();
+    const tick = () => {
+      const sec = (performance.now() - t0) / 1000;
+      const mb = got / 1048576;
+      const sp = sec > 0.5 ? mb / sec : 0;
+      setStatus('正在下载 · ' + mb.toFixed(1) + ' / ' + (totalSize / 1048576).toFixed(1) + ' MB · '
+        + sp.toFixed(1) + ' MB/s（' + name + '，' + n + ' 线程并行）');
+    };
+    const jobs = [];
+    for (let i = 0; i < n; i++) {
+      const s = i * chunk;
+      const e = Math.min(totalSize - 1, s + chunk - 1);
+      if (s > e) { parts[i] = new Blob([]); continue; }
+      jobs.push((async () => {
+        const res = await fetch(base, { cache: 'no-store', headers: { Range: 'bytes=' + s + '-' + e } });
+        if (!res.ok && res.status !== 206) throw new Error('http ' + res.status);
+        const reader = res.body.getReader();
+        const buf = [];
+        while (true) {
+          const st = await reader.read();
+          if (st.done) break;
+          buf.push(st.value);
+          got += st.value.byteLength;
+          tick();
+        }
+        parts[i] = new Blob(buf);
+      })());
+    }
+    await Promise.all(jobs);
+    if (got < totalSize * 0.98) throw new Error('incomplete');
+    const blob = new Blob(parts);
+    setStatus('下载完成（' + (totalSize / 1048576).toFixed(1) + ' MB），正在保存…');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = FILE;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 60000);
+    setStatus('已下载完成：' + FILE + '。若没弹出保存提示，请再点一次下载按钮。');
+  }
+
   async function startDownload(fallbackUrl) {
     if (isWeChat) {
       setStatus('微信内不能直接下载：请点右上角 ⋯ →「在浏览器打开」后再点下载。');
       return;
     }
-    setStatus('正在选择最快下载线路…');
-    let bestUrl = FALLBACK;
-    let bestName = '高速直链';
+    if (busy) return;
+    busy = true;
+    setStatus('正在选择最快线路…');
+    let best = null;
     try {
-      const results = await Promise.all(ROUTES.map(probe));
-      const good = results.filter(r => r.ok).sort((a, b) => b.mbps - a.mbps);
-      if (good.length) {
-        bestUrl = good[0].route.url;
-        bestName = good[0].route.name;
-      }
+      const rs = await Promise.all(ROUTES.map(probe));
+      const good = rs.filter(r => r.ok).sort((a, b) => b.kbps - a.kbps);
+      if (good.length) best = good[0];
     } catch (e) {}
-    setStatus('正在从「' + bestName + '」开始下载…');
-    go(bestUrl);
+    const base = best ? best.route.url : (fallbackUrl || FALLBACK);
+    const name = best ? best.route.name : '默认线路';
+    if (!totalSize) { setStatus('正在从「' + name + '」开始下载…'); go(base); busy = false; return; }
+    try {
+      setStatus('已选「' + name + '」' + (best ? '（约 ' + Math.round(best.kbps) + ' KB/s）' : '') + '，开始并行下载…');
+      await multiDownload(base, name);
+    } catch (e) {
+      setStatus('并行下载不可用，改用浏览器直接下载…');
+      go(base);
+    }
+    busy = false;
   }
 
   document.querySelectorAll('[data-dl]').forEach(a => {
@@ -642,6 +696,7 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
           if (v.md5_arm64) codes[1].textContent = v.md5_arm64;
         }
         const sz = document.querySelector('.dl-meta span:nth-child(2)');
+        totalSize = v.size_arm64 || 0;
         if (sz && v.size_arm64) sz.textContent = (v.size_arm64 / 1048576).toFixed(1) + ' MB';
       }).catch(() => {});
   }
