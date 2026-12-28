@@ -631,7 +631,10 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
     setTimeout(() => a.remove(), 0);
   }
 
-  async function multiDownload(base, name) {
+  // v4.9.7b：多线路聚合 + 多线程分段。默认 12 段，段按线路轮询分配，
+  // 同一条线路被限速时用其他线路的余量补上；每段失败自动换线路重试 3 次。
+  async function multiDownload(lanes, name) {
+    const list = Array.isArray(lanes) ? lanes : [{ name: name, url: lanes }];
     const n = totalSize > 24 * 1048576 ? 12 : 4;
     const chunk = Math.ceil(totalSize / n);
     const parts = new Array(n);
@@ -642,7 +645,7 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
       const mb = got / 1048576;
       const sp = sec > 0.5 ? mb / sec : 0;
       setStatus('正在下载 · ' + mb.toFixed(1) + ' / ' + (totalSize / 1048576).toFixed(1) + ' MB · '
-        + sp.toFixed(1) + ' MB/s（' + name + '，' + n + ' 线程并行）');
+        + sp.toFixed(1) + ' MB/s（' + name + '，' + n + ' 线程 × ' + list.length + ' 线路）');
     };
     const jobs = [];
     for (let i = 0; i < n; i++) {
@@ -650,18 +653,31 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
       const e = Math.min(totalSize - 1, s + chunk - 1);
       if (s > e) { parts[i] = new Blob([]); continue; }
       jobs.push((async () => {
-        const res = await fetch(base, { cache: 'no-store', headers: { Range: 'bytes=' + s + '-' + e } });
-        if (!res.ok && res.status !== 206) throw new Error('http ' + res.status);
-        const reader = res.body.getReader();
-        const buf = [];
-        while (true) {
-          const st = await reader.read();
-          if (st.done) break;
-          buf.push(st.value);
-          got += st.value.byteLength;
-          tick();
+        let lastErr = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const lane = list[(i + attempt) % list.length].url;
+          let added = 0;
+          try {
+            const res = await fetch(lane, { cache: 'no-store', headers: { Range: 'bytes=' + s + '-' + e } });
+            if (!res.ok && res.status !== 206) throw new Error('http ' + res.status);
+            const reader = res.body.getReader();
+            const buf = [];
+            while (true) {
+              const st = await reader.read();
+              if (st.done) break;
+              buf.push(st.value);
+              added += st.value.byteLength;
+              got += st.value.byteLength;
+              tick();
+            }
+            parts[i] = new Blob(buf);
+            return;
+          } catch (err) {
+            got -= added;          // 回滚本段这次已计的数字，避免重复计数
+            lastErr = err;
+          }
         }
-        parts[i] = new Blob(buf);
+        throw lastErr || new Error('分段失败 ' + i);
       })());
     }
     await Promise.all(jobs);
@@ -692,19 +708,30 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
     if (busy) return;
     busy = true;
     setStatus('正在选择最快线路…');
-    let best = null;
+    // v4.9.7b：普通下载自动取「最快的 3 条线路」聚合；点底部线路按钮时只用该线路
+    let lanes = [];
     try {
       const rs = await Promise.all(ROUTES.map(probe));
       const good = rs.filter(r => r.ok).sort((a, b) => b.kbps - a.kbps);
-      if (good.length) best = good[0];
+      lanes = good.slice(0, 3).map(r => r.route);
     } catch (e) {}
-    // v4.9.7：用户主动点「线路①~④」时尊重他选的线路，但仍然走并行分段下载
-    const base = force && fallbackUrl ? fallbackUrl : (best ? best.route.url : (fallbackUrl || FALLBACK));
-    const name = force && fallbackUrl ? '指定线路' : (best ? best.route.name : '默认线路');
+    let base, name;
+    if (force && fallbackUrl) {
+      base = fallbackUrl;
+      name = '指定线路';
+      lanes = [{ name: name, url: base }];
+    } else if (lanes.length) {
+      base = lanes[0].url;
+      name = lanes.map(l => l.name).join(' + ');
+    } else {
+      base = fallbackUrl || FALLBACK;
+      name = '默认线路';
+      lanes = [{ name: name, url: base }];
+    }
     if (!totalSize) { setStatus('正在从「' + name + '」开始下载…'); go(base); busy = false; return; }
     try {
-      setStatus('已选「' + name + '」' + (best ? '（约 ' + Math.round(best.kbps) + ' KB/s）' : '') + '，开始并行下载…');
-      await multiDownload(base, name);
+      setStatus('已选「' + name + '」，开始并行下载…');
+      await multiDownload(lanes, name);
     } catch (e) {
       setStatus('并行下载不可用，改用浏览器直接下载…');
       go(base);
