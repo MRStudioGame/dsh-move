@@ -1,10 +1,10 @@
 {
-  "version": 2,
+  "version": 3,
   "notice": {
-    "enabled": false,
-    "id": "",
-    "title": "",
-    "body": ""
+    "enabled": true,
+    "id": "auth-rebuild-20261229",
+    "title": "账号提示不存在时这样处理",
+    "body": "如果登录时提示「本机没有这个账号的记录」，通常是清理过缓存、卸载重装或换了手机。\n\n处理方法：用原来的用户名和原密码，在登录页点「注册」提交一次，就能用回原账号名，积分会按云端记录恢复。\n\n注意：不要反复卸载重装——卸载会清掉本机的账号记录。"
   },
   "system_prompt_append": "",
   "checkin_points": 1000,
