@@ -2,22 +2,22 @@
   "app": "DSH-Move",
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.21",
-  "build": 490921,
+  "version": "4.9.22",
+  "build": 490922,
   "minSdk": 26,
   "date": "2026-12-31",
-  "notes": "v4.9.21：继续磨细节。①抽屉会话列表底部加了渐隐，不再被硬线切断；②「我」区积分改成浅底小胶囊，名字、登录态、积分三层不再挤成一团；③零评论的帖子换成居中空态；④输入框下方「内容由AI生成」原本是白字，浅底上看不见，现在改成看得见的浅灰；⑤角色模式说明文字放到 11 号并放松行高。4.9.20、4.9.19 的打磨与 4.9.18 的功能全部保留。",
+  "notes": "v4.9.22：修一个真问题 —— 社区只能看到自己发的帖子。原因是社区云端原来只连一个地址，那个地址在国内连不上，云端一条都拉不到，所以你看到的全是本机存档。现在同时挂三条通道，读合并、写全投，任意一条通社区就是通的。中转列表放在云端热配置里，以后换通道不用再更新 App。另外云端全挂时社区顶部会提示「云同步暂时没连上」并给一个重试，不再让人对着空列表猜。4.9.21、4.9.20、4.9.19 的打磨与 4.9.18 的功能全部保留。",
   "apks": {
-    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.21-arm64.apk",
-    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.21-arm64.apk",
-    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.21-arm64.apk",
-    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.21-arm64.apk",
+    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk",
+    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk",
+    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk",
+    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk",
     "universal": "https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk",
-    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.21-arm64.apk"
+    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk"
   },
-  "sha256_arm64": "2e7b650545a9593ee3fa436a6f779a43060944254a0accc001aa848f1954786f",
-  "size_arm64": 48112845,
-  "md5_arm64": "5d22ebe5dbbb4b8f885bfd3f7591b829",
+  "sha256_arm64": "9ec05cbbf866e2d5812500e5387c393d4ca3598fa828525d9d37976ad28d895e",
+  "size_arm64": 48115357,
+  "md5_arm64": "8954d6fe5a735700cb81444158cfb740",
   "archiveOnly": false,
   "clientUpdateSource": "https://mrstudiogame.github.io/dsh-admin/api/app-version.json"
 }

@@ -1,10 +1,10 @@
 {
-  "version": 8,
+  "version": 9,
   "notice": {
     "enabled": true,
-    "id": "v4921-20261231",
-    "title": "4.9.21 更新：接着磨细节",
-    "body": "①抽屉会话列表底部加了渐隐，不再被硬线切断；②「我」区积分改成浅底小胶囊，三层信息不再挤成一团；③零评论的帖子换成居中空态；④「内容由AI生成」原来白字看不见，现在改浅灰可见；⑤角色模式说明文字放到 11 号。\n\n去官网下载 4.9.21 即可升级。"
+    "id": "v4922-20261231",
+    "title": "4.9.22：社区现在能看到别人的帖子",
+    "body": "之前社区只连一个云端地址，那个地址在国内连不上，所以你只能看到自己发的帖子。现在同时走三条通道，哪条通就走哪条。更新后进社区下拉刷新一次，别人的帖子就出来了。"
   },
   "system_prompt_append": "",
   "checkin_points": 1000,
@@ -62,5 +62,10 @@
   "theme_love_price": 2000,
   "chat_keep_turns": 2,
   "chat_context_chars": 400,
-  "chat_min_token_mode": true
+  "chat_min_token_mode": true,
+  "forum_bases": [
+    "https://ntfy.envs.net",
+    "https://ntfy.mzte.de",
+    "https://ntfy.sh"
+  ]
 }
