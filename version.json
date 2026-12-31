@@ -1,23 +1,23 @@
 {
-  "app": "DSH-Move",
+  "sha256_arm64": "8fbf3b868dcd0313eb16e9063c52a741a276d1f60ca2230c9be1bcf22076a2af",
+  "version": "4.9.23",
+  "apks": {
+    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.23-arm64.apk",
+    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.23-arm64.apk",
+    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.23-arm64.apk",
+    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.23-arm64.apk",
+    "universal": "https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk",
+    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.23-arm64.apk"
+  },
+  "size_arm64": 48115213,
   "package": "com.dshmove.app",
   "channel": "stable",
-  "version": "4.9.22",
-  "build": 490922,
   "minSdk": 26,
-  "date": "2026-12-31",
-  "notes": "v4.9.22：修一个真问题 —— 社区只能看到自己发的帖子。原因是社区云端原来只连一个地址，那个地址在国内连不上，云端一条都拉不到，所以你看到的全是本机存档。现在同时挂三条通道，读合并、写全投，任意一条通社区就是通的。中转列表放在云端热配置里，以后换通道不用再更新 App。另外云端全挂时社区顶部会提示「云同步暂时没连上」并给一个重试，不再让人对着空列表猜。4.9.21、4.9.20、4.9.19 的打磨与 4.9.18 的功能全部保留。",
-  "apks": {
-    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk",
-    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk",
-    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk",
-    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk",
-    "universal": "https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk",
-    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.22-arm64.apk"
-  },
-  "sha256_arm64": "9ec05cbbf866e2d5812500e5387c393d4ca3598fa828525d9d37976ad28d895e",
-  "size_arm64": 48115357,
-  "md5_arm64": "8954d6fe5a735700cb81444158cfb740",
   "archiveOnly": false,
-  "clientUpdateSource": "https://mrstudiogame.github.io/dsh-admin/api/app-version.json"
+  "app": "DSH-Move",
+  "md5_arm64": "5149018aa4fb0ca07893b1bfca541018",
+  "date": "2026-12-31",
+  "clientUpdateSource": "https://mrstudiogame.github.io/dsh-admin/api/app-version.json",
+  "notes": "v4.9.23：按反馈改的抽屉两处。一、会话列表的展开按钮，从「会话」标题左边挪到「导入历史会话」这一行的右端——原来它挤在标题前，把「会话」两字顶不在最左；现在标题顶格，找全部会话还是那一行右端那个放大图标。二、删掉会话列表底部那条白色渐隐亮条，它把最后一条会话的时间整行糊白了，看着像一块高光抹在列表上。另外列表尾部的下箭头保留，滑到底的提示还在。",
+  "build": 490923
 }
