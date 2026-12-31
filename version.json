@@ -1,23 +1,23 @@
 {
-  "sha256_arm64": "8fbf3b868dcd0313eb16e9063c52a741a276d1f60ca2230c9be1bcf22076a2af",
-  "version": "4.9.23",
-  "apks": {
-    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.23-arm64.apk",
-    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.23-arm64.apk",
-    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.23-arm64.apk",
-    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.23-arm64.apk",
-    "universal": "https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk",
-    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.23-arm64.apk"
-  },
-  "size_arm64": 48115213,
-  "package": "com.dshmove.app",
-  "channel": "stable",
-  "minSdk": 26,
-  "archiveOnly": false,
+  "size_arm64": 48117465,
   "app": "DSH-Move",
-  "md5_arm64": "5149018aa4fb0ca07893b1bfca541018",
+  "channel": "stable",
+  "md5_arm64": "dba3047b25b43594170390b9249c09cb",
   "date": "2026-12-31",
-  "clientUpdateSource": "https://mrstudiogame.github.io/dsh-admin/api/app-version.json",
-  "notes": "v4.9.23：按反馈改的抽屉两处。一、会话列表的展开按钮，从「会话」标题左边挪到「导入历史会话」这一行的右端——原来它挤在标题前，把「会话」两字顶不在最左；现在标题顶格，找全部会话还是那一行右端那个放大图标。二、删掉会话列表底部那条白色渐隐亮条，它把最后一条会话的时间整行糊白了，看着像一块高光抹在列表上。另外列表尾部的下箭头保留，滑到底的提示还在。",
-  "build": 490923
+  "apks": {
+    "universal": "https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk",
+    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.24-arm64.apk",
+    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.24-arm64.apk",
+    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.24-arm64.apk",
+    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.24-arm64.apk",
+    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.24-arm64.apk"
+  },
+  "archiveOnly": false,
+  "version": "4.9.24",
+  "package": "com.dshmove.app",
+  "sha256_arm64": "014a1219069507f807294c6ee476423d7d4606d97aaf3fadff388b66b3cb98eb",
+  "minSdk": 26,
+  "notes": "v4.9.24：四个体验问题。一、模型输出的字号/颜色标记（[[+2]]、<font>）在 4.0.8 换渲染器之后一直原样漏在屏幕上，现在真正生效、标记本身不再显示，流式打字的半截标记也不露原文。二、只发了附件的帖子，详情页原来会多出一块只写着「（附图/附件）」的大白卡，现在直接不显示正文块，也不再往正文里塞这个占位。三、会话列表末尾补了一条空白，滑到底时最后一条会话的时间不会再被下沿横着切一半。四、社区搜不到东西时的空态补上图标和小标题，和「还没有帖子」「还没有人评论」统一；零评论时不再同时显示「共 0 条评论」。",
+  "build": 490924,
+  "clientUpdateSource": "https://mrstudiogame.github.io/dsh-admin/api/app-version.json"
 }
