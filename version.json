@@ -1,23 +1,23 @@
 {
-  "size_arm64": 48117465,
+  "size_arm64": 48118977,
   "app": "DSH-Move",
   "channel": "stable",
-  "md5_arm64": "dba3047b25b43594170390b9249c09cb",
+  "md5_arm64": "4bf4512c167f02575b51f3a8de81eda1",
   "date": "2026-12-31",
   "apks": {
     "universal": "https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk",
-    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.24-arm64.apk",
-    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.24-arm64.apk",
-    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.24-arm64.apk",
-    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.24-arm64.apk",
-    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.24-arm64.apk"
+    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.25-arm64.apk",
+    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.25-arm64.apk",
+    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.25-arm64.apk",
+    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.25-arm64.apk",
+    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.25-arm64.apk"
   },
   "archiveOnly": false,
-  "version": "4.9.24",
+  "version": "4.9.25",
   "package": "com.dshmove.app",
-  "sha256_arm64": "014a1219069507f807294c6ee476423d7d4606d97aaf3fadff388b66b3cb98eb",
+  "sha256_arm64": "58cd7d431f7bfa2e6d8fbc5ec275b86ef88563445da4c8786d9bf9f5b109a576",
   "minSdk": 26,
-  "notes": "v4.9.24：四个体验问题。一、模型输出的字号/颜色标记（[[+2]]、<font>）在 4.0.8 换渲染器之后一直原样漏在屏幕上，现在真正生效、标记本身不再显示，流式打字的半截标记也不露原文。二、只发了附件的帖子，详情页原来会多出一块只写着「（附图/附件）」的大白卡，现在直接不显示正文块，也不再往正文里塞这个占位。三、会话列表末尾补了一条空白，滑到底时最后一条会话的时间不会再被下沿横着切一半。四、社区搜不到东西时的空态补上图标和小标题，和「还没有帖子」「还没有人评论」统一；零评论时不再同时显示「共 0 条评论」。",
-  "build": 490924,
+  "notes": "v4.9.25：抽屉和主题两处结构性调整。一、侧边栏的会话列表和下面四个功能分组以前是两个独立滚动区，分组一展开就被那扇最高 312 的小窗挤：积分组里最后一项只剩一条几像素的残边，「账号与系统」直接被挤出窗口看不见。现在合成一个滚动区，展开哪一组都能顺着一路滚到底，底部用户区仍然常驻。二、聊天外观的主题卡以前固定 78 宽、左对齐，五张卡只占半行，右边空出近 390px 白条，看着像没画完；现在按可用宽度五等分铺满，预览气泡也跟着等比缩放。",
+  "build": 490925,
   "clientUpdateSource": "https://mrstudiogame.github.io/dsh-admin/api/app-version.json"
 }
