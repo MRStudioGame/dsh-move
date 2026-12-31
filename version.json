@@ -1,23 +1,23 @@
 {
-  "size_arm64": 48118977,
+  "size_arm64": 48167897,
   "app": "DSH-Move",
   "channel": "stable",
-  "md5_arm64": "4bf4512c167f02575b51f3a8de81eda1",
+  "md5_arm64": "985a4b51d71e213567d5a87492ae7b93",
   "date": "2026-12-31",
   "apks": {
     "universal": "https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk",
-    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.25-arm64.apk",
-    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.25-arm64.apk",
-    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.25-arm64.apk",
-    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.25-arm64.apk",
-    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.25-arm64.apk"
+    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
+    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
+    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
+    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
+    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk"
   },
   "archiveOnly": false,
-  "version": "4.9.25",
+  "version": "4.9.26",
   "package": "com.dshmove.app",
-  "sha256_arm64": "58cd7d431f7bfa2e6d8fbc5ec275b86ef88563445da4c8786d9bf9f5b109a576",
+  "sha256_arm64": "f78390c48c85f1ac1db2e7896f2ddd1a211b3e1bd9a6bed877a3cee6a8f21a30",
   "minSdk": 26,
-  "notes": "v4.9.25：抽屉和主题两处结构性调整。一、侧边栏的会话列表和下面四个功能分组以前是两个独立滚动区，分组一展开就被那扇最高 312 的小窗挤：积分组里最后一项只剩一条几像素的残边，「账号与系统」直接被挤出窗口看不见。现在合成一个滚动区，展开哪一组都能顺着一路滚到底，底部用户区仍然常驻。二、聊天外观的主题卡以前固定 78 宽、左对齐，五张卡只占半行，右边空出近 390px 白条，看着像没画完；现在按可用宽度五等分铺满，预览气泡也跟着等比缩放。",
-  "build": 490925,
+  "notes": "v4.9.26：让数据别丢在软件里。一、本地备份：新版第一次进来会问一次要不要开备份（可以关掉），点一下开启后，聊天记录、设置、角色和社区存档会自动写到手机内部存储的「DSH-Move 备份」文件夹，每次聊完几秒后跟着更新，只留最近 5 份；写文件先写临时文件、校验通过再改名，不会留下半截文件。二、每次进软件后台对一次账，软件里的数据和备份对得上就不打扰，对不上才问「重新备份」还是「找客服」。三、积分和积分流水不进备份，积分丢了仍旧按管理端的记录核对补发。四、社区加了「我」标签：只看自己发的帖子，自己的帖子可以修改、可以删除，改完会标出「已编辑」，删掉的帖子有本地墓碑，不会被云端旧消息复活。",
+  "build": 490926,
   "clientUpdateSource": "https://mrstudiogame.github.io/dsh-admin/api/app-version.json"
 }
