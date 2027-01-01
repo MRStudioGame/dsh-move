@@ -1,23 +1,24 @@
 {
-  "size_arm64": 48184261,
+  "size_arm64": 48184973,
   "app": "DSH-Move",
   "channel": "stable",
-  "md5_arm64": "973b1ab61e6dde62f1a0dc0414667364",
+  "md5_arm64": "5199b475b2e3f7585298383ba75106e2",
   "date": "2027-01-01",
   "apks": {
     "universal": "https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk",
-    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.29-arm64.apk",
-    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.29-arm64.apk",
-    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.29-arm64.apk",
-    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.29-arm64.apk",
-    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.29-arm64.apk"
+    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.30-arm64.apk",
+    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.30-arm64.apk",
+    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.30-arm64.apk",
+    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.30-arm64.apk",
+    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.30-arm64.apk"
   },
   "archiveOnly": false,
-  "version": "4.9.29",
+  "version": "4.9.30",
   "package": "com.dshmove.app",
-  "sha256_arm64": "4cba86791213534ffd1cf6425ec2d630668a3628a48e3bef64b31be41953e286",
+  "sha256_arm64": "3c69318f34feb20c82cf6039617040b34cba0d67ec70b400ec72f86ab2731c73",
   "minSdk": 26,
-  "notes": "v4.9.29：专治假备份。一、备份有没有写成功，以盘上文件为准：写完立刻回查文件在不在、大小对不对，数不到就照实报写完了但文件夹里找不到那份备份文件，成功提示带真实大小和落到的位置。二、进软件不再动不动弹备份和现在的数据对不上：对账只比会话指纹（会话数、最后更新时间、消息条数），改主题、看公告、换设备号都不再算对不上；真该刷新就悄悄做。三、备份位置不再只记在设置里：备份文件夹里多一张 .dshmove-state.json，设置丢了会去几个候选目录把备份认回来；换号清库不再连备份状态一起清掉。四、退到后台立刻落盘，不再等防抖被系统杀掉丢最后一次备份。五、换个文件夹现在真的弹系统选择器；本机聊天记录空了但备份里还有会话时只提醒一次，避免拿空数据把备份盖掉。",
-  "build": 490929,
+  "notes": "v4.9.30：接着修假备份的尾巴。上一版改成以盘上文件为准，这版把状态里的「上次备份时间/大小/路径」也改成一律从盘上最新那份读，不再信偏好里存的旧数字；顺手修掉显示大小偏小的问题——以前记的是字符数，一个汉字算 1，而文件是 UTF-8 落盘，页面上永远比真文件小一圈，现在直接记盘上量到的字节数。一、备份有没有写成功，以盘上文件为准：写完立刻回查文件在不在、大小对不对，数不到就照实报写完了但文件夹里找不到那份备份文件，成功提示带真实大小和落到的位置。二、进软件不再动不动弹备份和现在的数据对不上：对账只比会话指纹（会话数、最后更新时间、消息条数），改主题、看公告、换设备号都不再算对不上；真该刷新就悄悄做。三、备份位置不再只记在设置里：备份文件夹里多一张 .dshmove-state.json，设置丢了会去几个候选目录把备份认回来；换号清库不再连备份状态一起清掉。四、退到后台立刻落盘，不再等防抖被系统杀掉丢最后一次备份。五、换个文件夹现在真的弹系统选择器；本机聊天记录空了但备份里还有会话时只提醒一次，避免拿空数据把备份盖掉。",
+  "build": 490930,
   "clientUpdateSource": "https://mrstudiogame.github.io/dsh-admin/api/app-version.json"
 }
+
