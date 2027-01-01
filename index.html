@@ -363,9 +363,9 @@ section{position:relative;z-index:1}
         <div id="dlStatus" style="margin-top:8px;font-size:12.5px;line-height:1.6;opacity:.72">点上方按钮直接下载，点了就开始，不用等。若手机没反应，点下面线路换一条。</div>
         <div style="margin-top:10px;font-size:12px;color:#93a1b1">下载慢或点了没反应？换线路（同一个安装包，选你网络最快的）：</div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
-          <a class="btn btn-secondary" data-lane style="font-size:12px;padding:6px 10px" href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk" download>线路① 官方镜像</a>
-          <a class="btn btn-secondary" data-lane style="font-size:12px;padding:6px 10px" href="https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk" target="_blank" rel="noopener">线路② 加速代理</a>
-          <a class="btn btn-secondary" data-lane style="font-size:12px;padding:6px 10px" href="https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk" target="_blank" rel="noopener">线路③ GitHub 直连</a>
+          <a class="btn btn-secondary" data-lane style="font-size:12px;padding:6px 10px" href="https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk" target="_blank" rel="noopener">线路① 加速代理（最稳）</a>
+          <a class="btn btn-secondary" data-lane style="font-size:12px;padding:6px 10px" href="https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk" target="_blank" rel="noopener">线路② GitHub 直连</a>
+          <a class="btn btn-secondary" data-lane style="font-size:12px;padding:6px 10px" href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk" download>线路③ 官方镜像</a>
         </div>
         <div class="sha">SHA-256：<code>58cd7d431f7bfa2e6d8fbc5ec275b86ef88563445da4c8786d9bf9f5b109a576</code><br>MD5：<code>4bf4512c167f02575b51f3a8de81eda1</code></div>
       </div>
@@ -603,9 +603,9 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
   const setStatus = (t) => { if (statusEl) statusEl.textContent = t; };
   const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
   let ROUTES = [
-    { name: '官方镜像', url: PAGES },
     { name: '高速代理', url: RAW },
-    { name: 'GitHub 直连', url: 'https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/' + FILE }
+    { name: 'GitHub 直连', url: 'https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/' + FILE },
+    { name: '官方镜像', url: PAGES }
   ];
   const SAMPLE = 64 * 1024;
   let totalSize = 48186909; // v4.9.9：先用已知包大小打底，version.json 回来再校准
@@ -624,11 +624,11 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
     FILE = 'DeepSeek-Harness-Move-' + ver + '-arm64.apk';
     PAGES = pages; RAW = proxy; FALLBACK = pages;
     ROUTES = [
-      { name: '官方镜像', url: pages },
       { name: '高速代理', url: proxy },
-      { name: 'GitHub 直连', url: gh }
+      { name: 'GitHub 直连', url: gh },
+      { name: '官方镜像', url: pages }
     ];
-    const lanes = [pages, proxy, gh];
+    const lanes = [proxy, gh, pages];
     document.querySelectorAll('[data-dl]').forEach(a => { a.href = pages; a.setAttribute('download', FILE); });
     document.querySelectorAll('[data-lane]').forEach((a, i) => {
       const u = lanes[i] || pages;
@@ -760,7 +760,7 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
   // v4.9.9：线路按实测经验排序（代理最快、镜像最慢），不再每次点都先花 2 秒测速；
   // 直接开下，7 秒没进展就换下一条，用户看不到「空白等待」。
   function preferredOrder() {
-    const pr = ['官方镜像', '高速代理', 'GitHub 直连'];
+    const pr = ['高速代理', 'GitHub 直连', '官方镜像'];
     const out = [];
     pr.forEach(function (nm) {
       const r = ROUTES.filter(function (x) { return x.name === nm; })[0];
@@ -822,7 +822,7 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
       setStatus('已开始下载，浏览器正在保存文件…');
     });
   });
-  // 线路①~④：浏览器原生单连接，慢但一定能下，作为手动兜底。
+  // 线路①②③：浏览器原生单连接，慢但一定能下，作为手动兜底。
   document.querySelectorAll('[data-lane]').forEach(a => {
     markExt(a);
     a.addEventListener('click', function (ev) {
