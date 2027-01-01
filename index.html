@@ -361,8 +361,7 @@ section{position:relative;z-index:1}
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
           <a class="btn btn-secondary" data-lane style="font-size:12px;padding:6px 10px" href="https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk" download>线路① 官方镜像</a>
           <a class="btn btn-secondary" data-lane style="font-size:12px;padding:6px 10px" href="https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk" target="_blank" rel="noopener">线路② 加速代理</a>
-          <a class="btn btn-secondary" data-lane style="font-size:12px;padding:6px 10px" href="https://ghproxy.net/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk" target="_blank" rel="noopener">线路③ 备用代理</a>
-          <a class="btn btn-secondary" data-lane style="font-size:12px;padding:6px 10px" href="https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk" target="_blank" rel="noopener">线路④ GitHub 直连</a>
+          <a class="btn btn-secondary" data-lane style="font-size:12px;padding:6px 10px" href="https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk" target="_blank" rel="noopener">线路③ GitHub 直连</a>
         </div>
         <div class="sha">SHA-256：<code>58cd7d431f7bfa2e6d8fbc5ec275b86ef88563445da4c8786d9bf9f5b109a576</code><br>MD5：<code>4bf4512c167f02575b51f3a8de81eda1</code></div>
       </div>
@@ -602,7 +601,6 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
   let ROUTES = [
     { name: '官方镜像', url: PAGES },
     { name: '高速代理', url: RAW },
-    { name: '备用代理', url: 'https://ghproxy.net/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/' + FILE },
     { name: 'GitHub 直连', url: 'https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/' + FILE }
   ];
   const SAMPLE = 64 * 1024;
@@ -619,17 +617,14 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
     const pages = url(apks.arm64_pages) || ('https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-' + ver + '-arm64.apk');
     const gh = url(apks.arm64_github) || ('https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-' + ver + '-arm64.apk');
     const proxy = url(apks.arm64_ghproxy) || ('https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-' + ver + '-arm64.apk');
-    const backup = url(apks.arm64) && String(apks.arm64).indexOf('ghproxy.net') >= 0 ? apks.arm64
-      : ('https://ghproxy.net/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-' + ver + '-arm64.apk');
     FILE = 'DeepSeek-Harness-Move-' + ver + '-arm64.apk';
     PAGES = pages; RAW = proxy; FALLBACK = pages;
     ROUTES = [
       { name: '官方镜像', url: pages },
       { name: '高速代理', url: proxy },
-      { name: '备用代理', url: backup },
       { name: 'GitHub 直连', url: gh }
     ];
-    const lanes = [pages, proxy, backup, gh];
+    const lanes = [pages, proxy, gh];
     document.querySelectorAll('[data-dl]').forEach(a => { a.href = pages; a.setAttribute('download', FILE); });
     document.querySelectorAll('[data-lane]').forEach((a, i) => {
       const u = lanes[i] || pages;
@@ -761,7 +756,7 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24),
   // v4.9.9：线路按实测经验排序（代理最快、镜像最慢），不再每次点都先花 2 秒测速；
   // 直接开下，7 秒没进展就换下一条，用户看不到「空白等待」。
   function preferredOrder() {
-    const pr = ['高速代理', '备用代理', '官方镜像', 'GitHub 直连'];
+    const pr = ['官方镜像', '高速代理', 'GitHub 直连'];
     const out = [];
     pr.forEach(function (nm) {
       const r = ROUTES.filter(function (x) { return x.name === nm; })[0];
