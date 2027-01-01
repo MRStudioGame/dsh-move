@@ -1,23 +1,23 @@
 {
-  "size_arm64": 48167897,
+  "size_arm64": 48178941,
   "app": "DSH-Move",
   "channel": "stable",
-  "md5_arm64": "985a4b51d71e213567d5a87492ae7b93",
-  "date": "2026-12-31",
+  "md5_arm64": "f89f433899b0d404325e165d00295488",
+  "date": "2027-01-01",
   "apks": {
     "universal": "https://github.com/MRStudioGame/dsh-move/releases/download/v1.4.0/DeepSeek-Harness-Move-1.4.0-universal.apk",
-    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
-    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
-    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
-    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk",
-    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.26-arm64.apk"
+    "arm64_github": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.28-arm64.apk",
+    "arm64": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.28-arm64.apk",
+    "apkUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.28-arm64.apk",
+    "arm64_ghproxy": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.28-arm64.apk",
+    "arm64_pages": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.28-arm64.apk"
   },
   "archiveOnly": false,
-  "version": "4.9.26",
+  "version": "4.9.28",
   "package": "com.dshmove.app",
-  "sha256_arm64": "f78390c48c85f1ac1db2e7896f2ddd1a211b3e1bd9a6bed877a3cee6a8f21a30",
+  "sha256_arm64": "09e28abaad81b215995444229c3c011ca2109f8b6bbfab01584b93b754434397",
   "minSdk": 26,
-  "notes": "v4.9.26：让数据别丢在软件里。一、本地备份：新版第一次进来会问一次要不要开备份（可以关掉），点一下开启后，聊天记录、设置、角色和社区存档会自动写到手机内部存储的「DSH-Move 备份」文件夹，每次聊完几秒后跟着更新，只留最近 5 份；写文件先写临时文件、校验通过再改名，不会留下半截文件。二、每次进软件后台对一次账，软件里的数据和备份对得上就不打扰，对不上才问「重新备份」还是「找客服」。三、积分和积分流水不进备份，积分丢了仍旧按管理端的记录核对补发。四、社区加了「我」标签：只看自己发的帖子，自己的帖子可以修改、可以删除，改完会标出「已编辑」，删掉的帖子有本地墓碑，不会被云端旧消息复活。",
-  "build": 490926,
+  "notes": "v4.9.28：抽屉收干净，备份不再把人丢进系统设置。一、抽屉里「插件生态 / 资源与自定义 / 积分 / 账号与系统」四组收进一个「更多功能」大入口，跟「社区」「活动」同级，点开弹窗四组都在；积分六项改成两列小方块，一屏看得完。二、修掉弹窗把标题和「收起」按钮吞掉的老毛病，现在弹窗有脑袋也有底，内容能滚。三、备份：点「开启备份」不再直接蹦系统文件夹选择器（很多人当场就退了），先静默写进手机里，再问要不要给「所有文件访问权限」；权限给了但这个机型还是只能写软件目录时，会照实说，不再骗你「已经换到手机存储」。四、语言只保留简体中文和 English 两项，页面上不再写「支持八大语言」这类做不到的话。",
+  "build": 490928,
   "clientUpdateSource": "https://mrstudiogame.github.io/dsh-admin/api/app-version.json"
 }
