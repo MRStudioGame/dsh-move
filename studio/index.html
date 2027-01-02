@@ -593,7 +593,7 @@ header.scrolled{
 }
 
 /* ===== 步骤 3：高密度拼页游标 / 标尺拖框 / 逐字打字 ===== */
-.swarm{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;contain:strict;}
+.swarm{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;contain:layout paint;}
 .swarm-cur{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity;}
 .swarm-cur svg{display:block;filter:drop-shadow(0 6px 10px rgba(15,23,42,.16));}
 .swarm-cur b{
@@ -1389,7 +1389,10 @@ header.scrolled{
     restoreTyped();
     if (swarmLayer) { swarmLayer.remove(); swarmLayer = null; }
   }
-  function onSkipSwarm(){ finishSwarm(); }
+  function onSkipSwarm(e){
+    if (e && e.target && e.target.closest && e.target.closest('.swarm-ctl')) return;
+    finishSwarm();
+  }
   function onSkipKey(e){ if (e.key === 'Escape') finishSwarm(); }
 
   function playSwarm(){
