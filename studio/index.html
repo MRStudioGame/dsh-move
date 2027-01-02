@@ -82,6 +82,9 @@ header.scrolled{box-shadow:0 8px 30px -18px rgba(15,23,42,.25);background:rgba(2
 }
 @media(min-width:640px){.btn-dark{display:inline-flex;}}
 .btn-dark:hover{background:var(--indigo);transform:translateY(-1px);}
+.btn-dark.is-off,.btn-dark.is-off:hover{
+  background:#E2E8F0;color:#64748B;cursor:not-allowed;transform:none;
+}
 .menu-btn{display:inline-flex;padding:8px;border-radius:12px;color:#334155;transition:background .2s;}
 .menu-btn:hover{background:rgba(148,163,184,.18);}
 @media(min-width:900px){.menu-btn{display:none;}}
@@ -298,6 +301,10 @@ h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.025em;m
   transition:background .28s var(--ease),transform .28s var(--ease);
 }
 .btn-solid:hover{background:var(--indigo);transform:translateY(-1px);}
+.btn-solid.is-off,.btn-solid.is-off:hover{
+  background:#F1F5F9;color:#94A3B8;cursor:not-allowed;transform:none;
+  box-shadow:inset 0 0 0 1px rgba(15,23,42,.08);
+}
 .btn-line{
   display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;
   background:#fff;color:#334155;font-size:14px;font-weight:600;border:1px solid rgba(15,23,42,.12);
@@ -460,10 +467,7 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:var(--surface)
         <a href="#contact">联系</a>
       </nav>
       <div class="nav-right">
-        <a class="btn-dark" href="#download">
-          下载体验
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
-        </a>
+        <span class="btn-dark is-off" aria-disabled="true" title="下载暂未开放">下载暂未开放</span>
         <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
@@ -593,16 +597,16 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:var(--surface)
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>备份与恢复自己管，数据不上别人的服务器</li>
         </ul>
         <div class="pc-actions">
-          <a class="btn-solid" id="dlBtn" href="https://mrstudiogame.github.io/dsh-move/" target="_blank" rel="noopener">
-            前往下载页
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
-          </a>
+          <span class="btn-solid is-off" aria-disabled="true" title="下载暂未开放">
+            暂未开放
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </span>
         </div>
-        <p class="hint">下载页提供多条线路，会自动挑当前最快的一条给你，不用手动挑。</p>
+        <p class="hint">下载通道暂时没开，这页不往外跳。开放时会在这里换成直接下载。</p>
       </div>
 
       <div class="pc-right">
-        <div class="spec"><span>最新版本</span><b id="specVer">v4.9.34</b></div>
+        <div class="spec"><span>当前构建</span><b id="specVer">v4.9.34</b></div>
         <div class="spec"><span>安装包大小</span><b id="specSize">48,186,909 字节</b></div>
         <div class="spec"><span>支持架构</span><b>arm64-v8a</b></div>
         <div class="spec"><span>运行平台</span><b>Android</b></div>
@@ -702,35 +706,33 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:var(--surface)
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">Download</span>
-      <h2>下载第一款作品</h2>
-      <p>作品只有一款在架，所以这里现在只有 DSH-Move。官网只放当前版本，不放历史包和测试包，装上之后它自己会检查更新。</p>
+      <h2>下载暂未开放</h2>
+      <p>作品的下载通道还没对外开，所以这里不放任何跳转链接。开了以后会在这一块直接给下载入口，不用再去别的地方找。</p>
     </div>
     <div class="contact-grid">
-      <a class="contact-card reveal" href="https://mrstudiogame.github.io/dsh-move/" target="_blank" rel="noopener">
+      <div class="contact-card static reveal">
         <div class="ico ico-cyan">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0l-4.5-4.5M12 16l4.5-4.5M4 20h16"/></svg>
         </div>
-        <b>下载 DSH-Move</b>
-        <p>下载页按当前网速自动挑线路，慢的时候会自己换一条，不用你手动试。</p>
-        <span class="link">前往下载页
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </span>
-      </a>
+        <b>下载通道</b>
+        <p>暂未开放。开放时这里会换成可直接点的下载入口，现在先不往外跳。</p>
+        <span class="link" style="color:#94A3B8">暂未开放</span>
+      </div>
       <div class="contact-card static reveal">
         <div class="ico ico-indigo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
         </div>
-        <b>DSH-Move 当前版本</b>
-        <p><span id="cardVer">v4.9.34</span> · <span id="cardSize">48,186,909 字节</span><br>版本号与包体积直接从下载站读取，不是手写死的。</p>
+        <b>DSH-Move 当前构建</b>
+        <p><span id="cardVer">v4.9.34</span> · <span id="cardSize">48,186,909 字节</span><br>版本号与包体积是自动读的，不是手写死的。</p>
         <span class="link" style="color:#475569">arm64-v8a · Android</span>
       </div>
       <div class="contact-card static reveal">
         <div class="ico ico-violet">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8v8h8"/></svg>
         </div>
-        <b>它怎么更新</b>
-        <p>后台自动查新，有新版会在 App 里提示，不用回来盯官网。想手动看就去下载页。</p>
-        <span class="link" style="color:#475569">不用手动检查</span>
+        <b>怎么知道开放了</b>
+        <p>这一块会跟着改，不用盯日期；等不及就直接发邮件问，两个号都是我在看。</p>
+        <span class="link" style="color:#475569">邮件见下方</span>
       </div>
     </div>
 
@@ -834,8 +836,7 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:var(--surface)
       setText('statVer', 'v' + ver);
       setText('specVer', 'v' + ver);
       setText('cardVer', 'v' + ver);
-      var btn = document.getElementById('dlBtn');
-      if (btn) btn.href = DL_SITE;
+      /* 下载暂未开放：这里不再给任何按钮挂外链 */
     }
     if (size) {
       setText('statSize', fmtSize(size));
