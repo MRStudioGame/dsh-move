@@ -1,0 +1,13 @@
+{
+  "updated": "2027-01-02T15:28:11+08:00",
+  "note": "云端 Linux curl 对安装包前 20MB 做 range 请求，每条线路 3 次、带随机 cb 破缓存；mbps 单位为 MB/s，ttfb_ms 为首字节毫秒。页面主按钮走加速代理，线路顺序按此表由稳到不稳。",
+  "version": "4.9.34",
+  "file": "DeepSeek-Harness-Move-4.9.34-arm64.apk",
+  "lines": [
+    {"name": "GitHub 直连", "url": "https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk", "mbps": 15.89, "ttfb_ms": 356, "ok": true},
+    {"name": "加速代理 gh-proxy", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk", "mbps": 6.81, "ttfb_ms": 848, "ok": true},
+    {"name": "官方镜像 Pages", "url": "https://mrstudiogame.github.io/dsh-move/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk", "mbps": 1.92, "ttfb_ms": 1370, "ok": false},
+    {"name": "ghproxy.net", "url": "https://ghproxy.net/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk", "mbps": 0.009, "ttfb_ms": 5819, "ok": false},
+    {"name": "ghfast.top", "url": "https://ghfast.top/https://raw.githubusercontent.com/MRStudioGame/dsh-move/main/dl/DeepSeek-Harness-Move-4.9.34-arm64.apk", "mbps": 0, "ttfb_ms": null, "ok": false}
+  ]
+}
