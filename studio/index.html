@@ -591,6 +591,35 @@ header.scrolled{
   .replay-hint{display:none;}
   .scroll-hint svg{animation:none;}
 }
+
+/* ===== 步骤 3：高密度拼页游标 / 标尺拖框 / 逐字打字 ===== */
+.swarm{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;contain:strict;}
+.swarm-cur{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity;}
+.swarm-cur svg{display:block;filter:drop-shadow(0 6px 10px rgba(15,23,42,.16));}
+.swarm-cur b{
+  position:absolute;left:13px;top:15px;padding:2px 6px;border-radius:6px;
+  color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap;
+  box-shadow:0 6px 14px -8px rgba(15,23,42,.5);
+}
+.swarm-frame{
+  position:absolute;box-sizing:border-box;border:1px dashed;border-radius:10px;
+  pointer-events:none;will-change:width,height;
+}
+.swarm-frame b{
+  position:absolute;right:0;bottom:-18px;padding:1px 5px;border-radius:5px;
+  font-size:9px;font-weight:700;color:#fff;letter-spacing:.02em;white-space:nowrap;
+}
+.tw-c,.tw-g{display:inline;transition:opacity .14s linear;}
+.swarm-ctl{display:inline-flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap;}
+.speed-chip{
+  font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;
+  border:1px solid rgba(15,23,42,.1);color:var(--muted);transition:all .2s var(--ease);
+}
+.speed-chip:hover{border-color:rgba(79,70,229,.3);color:var(--indigo);}
+.speed-chip.is-on{background:#EEF2FF;color:#4338CA;border-color:rgba(79,70,229,.35);}
+@media(prefers-reduced-motion:reduce){
+  .swarm-ctl{display:none;}
+}
 </style>
 </head>
 <body>
@@ -662,10 +691,14 @@ header.scrolled{
           <div class="stat"><b>0</b><i>开屏广告</i></div>
           <div class="stat"><b>2</b><i>种界面语言</i></div>
         </div>
-        <button class="replay-hint" id="replaySwarm" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-3.2-6.9M21 3v6h-6"/></svg>
-          重播进场动画
-        </button>
+        <div class="swarm-ctl">
+          <button class="replay-hint" id="replaySwarm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-3.2-6.9M21 3v6h-6"/></svg>
+            重播拼页
+          </button>
+          <button class="speed-chip is-on" type="button" data-speed="1" aria-pressed="true">1×</button>
+          <button class="speed-chip" type="button" data-speed="2" aria-pressed="false">2×</button>
+        </div>
       </div>
 
       <!-- 手机预览 -->
@@ -1047,12 +1080,37 @@ header.scrolled{
     });
   });
 
-  /* ---- 步骤 2：光标群进场（Swarm Cursors） ---- */
-  var SWARM_KEY = 'mr_studio_swarm_seen_v1';
-  var swarmRoot = null;
+  /* ===== 步骤 3：高密度 Swarm Cursors 拼页 + 逐字/分块打字 ===== */
+  var SWARM_KEY = 'mr_studio_pageswarm_v1';
+  var SWARM_TOTAL = 46;                 /* 30~70 个光标：5 个主工兵 + 41 个辅助/围观 */
+  var swarmSpeed = 1;
+  var swarmLayer = null;
   var swarmTimers = [];
-  var swarmOn = false;
+  var swarmAnims = [];
+  var swarmBusy = false;
+  var swarmStopped = false;
+  var typedEls = [];
 
+  var SWARM_PALETTE = ['#4F46E5','#0891B2','#059669','#7C3AED','#D97706','#2563EB','#DB2777','#0EA5E9'];
+  var SWARM_MAIN = [
+    {label:'UI',      color:'#4F46E5'},
+    {label:'Flutter', color:'#0891B2'},
+    {label:'QA',      color:'#059669'},
+    {label:'Copy',    color:'#7C3AED'},
+    {label:'Release', color:'#D97706'}
+  ];
+  /* 时间轴（1× 基准，单位 ms；总长 ≈3.7s，2× 时整体减半） */
+  var T = {
+    gatherDur:640, gatherSpread:320,
+    scatterStart:700, scatterDur:540, scatterSpread:280,
+    frames:[880,1050,1210], frameDur:640,
+    typeStart:520,
+    fadeAt:2520, end:3700
+  };
+
+  function swarmNow(){
+    return (window.performance && performance.now) ? performance.now() : Date.now();
+  }
   function swarmBlockedBy(){
     try{
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'reduced-motion';
@@ -1062,124 +1120,373 @@ header.scrolled{
     var mem = navigator.deviceMemory;
     if (mem && mem < 4) return 'low-mem';
     if ((window.scrollY || 0) > 80) return 'scrolled';
+    if (!document.body.animate) return 'no-waapi';
     return '';
   }
+  function swarmAnim(el, frames, opts){
+    if (!el || !el.animate) return null;
+    var a = el.animate(frames, opts);
+    swarmAnims.push(a);
+    return a;
+  }
+  function swarmTimer(fn, ms){
+    var id = setTimeout(fn, Math.max(0, ms / swarmSpeed));
+    swarmTimers.push(id);
+    return id;
+  }
+  function measureFps(cb){
+    if (!window.requestAnimationFrame) { cb(16); return; }
+    var samples = [];
+    var last = swarmNow();
+    var count = 0;
+    function tick(t){
+      samples.push(t - last);
+      last = t;
+      count++;
+      if (count < 18) { requestAnimationFrame(tick); return; }
+      var sum = 0, n = 0;
+      for (var i = 6; i < samples.length; i++){ sum += samples[i]; n++; }
+      cb(n ? sum / n : 16);
+    }
+    requestAnimationFrame(tick);
+  }
 
-  function swarmCursor(color, label){
+  function swarmCursor(color, label, size){
     var el = document.createElement('div');
     el.className = 'swarm-cur';
-    el.innerHTML = '<svg viewBox="0 0 24 24" fill="' + color + '" aria-hidden="true"><path d="M5.2 2.4l14.6 7.4-6.6 1.7-3.2 6.7z"/></svg>';
-    var chip = document.createElement('b');
-    chip.textContent = label;
-    chip.style.background = color;
-    el.appendChild(chip);
+    el.innerHTML = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="' + color + '" aria-hidden="true"><path d="M5.2 2.4l14.6 7.4-6.6 1.7-3.2 6.7z"/></svg>';
+    if (label){
+      var chip = document.createElement('b');
+      chip.style.background = color;
+      chip.textContent = label;
+      el.appendChild(chip);
+    }
     return el;
   }
 
-  function swarmSnap(el){
-    if (!el || !el.animate) return;
-    try{
-      el.animate([
-        {translate:'0 4px'},
-        {translate:'0 -1.5px', offset:.6},
-        {translate:'0 0'}
-      ], {duration:440, easing:'cubic-bezier(.16,1,.3,1)'});
-    }catch(e){}
+  function rectOf(sel, pad){
+    var el = document.querySelector(sel);
+    if (!el) return null;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    if (r.bottom < 0 || r.top > window.innerHeight) return null;
+    pad = pad || 8;
+    return {
+      left: Math.max(6, r.left - pad),
+      top: Math.max(6, r.top - pad),
+      width: Math.min(window.innerWidth - 12 - Math.max(6, r.left - pad), r.width + pad * 2),
+      height: r.height + pad * 2
+    };
   }
 
-  function swarmPulse(x, y, color){
-    if (!swarmRoot) return;
-    var p = document.createElement('div');
-    p.className = 'swarm-pulse';
-    p.style.left = x + 'px';
-    p.style.top = y + 'px';
-    p.style.borderColor = color;
-    swarmRoot.appendChild(p);
-    if (p.animate) {
-      p.animate([
-        {transform:'translate(-50%,-50%) scale(.55)', opacity:.9},
-        {transform:'translate(-50%,-50%) scale(1.9)', opacity:0}
-      ], {duration:520, easing:'ease-out', fill:'forwards'});
+  function buildPlan(){
+    var spec = [
+      {sel:'#siteHeader .nav-inner', color:'#4F46E5', pad:6},
+      {sel:'.hero h1',               color:'#0891B2', pad:10},
+      {sel:'.phone',                 color:'#059669', pad:12},
+      {sel:'.cta-row',               color:'#D97706', pad:8}
+    ];
+    var frames = [];
+    spec.forEach(function(sp, i){
+      var r = rectOf(sp.sel, sp.pad);
+      if (r) frames.push({rect:r, color:sp.color, delay:T.frames[Math.min(i, T.frames.length - 1)]});
+    });
+    if (!frames.length) return null;
+
+    var points = [];
+    frames.forEach(function(f){
+      var r = f.rect;
+      points.push({x:r.left, y:r.top, color:f.color});
+      points.push({x:r.left + r.width, y:r.top, color:f.color});
+      points.push({x:r.left, y:r.top + r.height, color:f.color});
+      points.push({x:r.left + r.width, y:r.top + r.height, color:f.color});
+      for (var k = 0; k < 5; k++){
+        var t = Math.random();
+        var side = Math.floor(Math.random() * 4);
+        var x, y;
+        if (side === 0) { x = r.left + r.width * t; y = r.top; }
+        else if (side === 1) { x = r.left + r.width; y = r.top + r.height * t; }
+        else if (side === 2) { x = r.left + r.width * t; y = r.top + r.height; }
+        else { x = r.left; y = r.top + r.height * t; }
+        points.push({x:x, y:y, color:f.color});
+      }
+    });
+    return {frames:frames, points:points};
+  }
+
+  function drawFrame(rect, color, delay){
+    var f = document.createElement('div');
+    f.className = 'swarm-frame';
+    f.style.left = rect.left + 'px';
+    f.style.top = rect.top + 'px';
+    f.style.borderColor = color;
+    var tag = document.createElement('b');
+    tag.style.background = color;
+    tag.textContent = '0 × 0';
+    f.appendChild(tag);
+    swarmLayer.appendChild(f);
+
+    var d = delay / swarmSpeed;
+    var total = T.frameDur / swarmSpeed;
+    swarmAnim(f, [
+      {width:'0px', height:'0px'},
+      {width:rect.width + 'px', height:rect.height + 'px'}
+    ], {duration: total, delay: d, easing:'cubic-bezier(.2,.85,.25,1)', fill:'both'});
+
+    var t0 = swarmNow() + d;
+    (function tick(){
+      if (swarmStopped || !f.isConnected) return;
+      var p = Math.min(1, Math.max(0, (swarmNow() - t0) / total));
+      var e = 1 - Math.pow(1 - p, 3);
+      tag.textContent = Math.round(rect.width * e) + ' × ' + Math.round(rect.height * e);
+      if (p < 1) { requestAnimationFrame(tick); return; }
+      swarmTimer(function(){
+        swarmAnim(f, [{opacity:1}, {opacity:0}], {duration:420, easing:'ease-out', fill:'forwards'});
+      }, 300);
+    })();
+  }
+
+  function clipAncestor(node){
+    var p = node.parentElement;
+    while (p && p !== document.body){
+      var cs = window.getComputedStyle(p);
+      if ((cs.webkitBackgroundClip || cs.backgroundClip) === 'text') return p;
+      p = p.parentElement;
     }
-    swarmTimers.push(setTimeout(function(){ p.remove(); }, 640));
+    return null;
+  }
+
+  function splitText(node, group){
+    var txt = node.nodeValue;
+    if (!txt || !txt.replace(/\s/g, '')) return [];
+    var frag = document.createDocumentFragment();
+    var out = [];
+    if (group > 1){
+      var parts = txt.match(new RegExp('[^\\s]{1,' + group + '}|\\s+', 'g')) || [txt];
+      parts.forEach(function(part){
+        if (!part.replace(/\s/g, '')) { frag.appendChild(document.createTextNode(part)); return; }
+        var s = document.createElement('span');
+        s.className = 'tw-g';
+        s.textContent = part;
+        s.style.opacity = '0';
+        frag.appendChild(s);
+        out.push(s);
+      });
+    } else {
+      for (var i = 0; i < txt.length; i++){
+        var ch = txt.charAt(i);
+        if (!ch.replace(/\s/g, '')) { frag.appendChild(document.createTextNode(ch)); continue; }
+        var sp = document.createElement('span');
+        sp.className = 'tw-c';
+        sp.textContent = ch;
+        sp.style.opacity = '0';
+        frag.appendChild(sp);
+        out.push(sp);
+      }
+    }
+    node.parentNode.replaceChild(frag, node);
+    return out;
+  }
+
+  function typeElement(el, group, step, delay){
+    if (!el || !el.innerHTML) return;
+    var html = el.innerHTML;
+    var texts = [];
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = walker.nextNode())){ texts.push(n); }
+
+    var units = [];
+    var wipes = [];
+    texts.forEach(function(node){
+      if (!node.nodeValue || !node.nodeValue.replace(/\s/g, '')) return;
+      var clip = clipAncestor(node);
+      if (clip) { if (wipes.indexOf(clip) === -1) wipes.push(clip); return; }
+      units = units.concat(splitText(node, group));
+    });
+
+    wipes.forEach(function(c){
+      var d = (delay + 140) / swarmSpeed;
+      c.style.clipPath = 'inset(0 100% 0 0)';
+      var a = swarmAnim(c, [
+        {clipPath:'inset(0 100% 0 0)'},
+        {clipPath:'inset(0 0 0 0)'}
+      ], {duration:420 / swarmSpeed, delay:d, easing:'cubic-bezier(.2,.9,.25,1)', fill:'both'});
+      if (a) a.onfinish = function(){ c.style.clipPath = ''; };
+    });
+
+    if (!units.length) return;
+    typedEls.push({el: el, html: html});
+
+    var i = 0;
+    var base = step / swarmSpeed;
+    swarmTimers.push(setTimeout(function run(){
+      if (swarmStopped) return;
+      var remain = units.length - i;
+      var burst = remain <= 8 ? 3 : (remain <= 20 ? 2 : 1);
+      for (var k = 0; k < burst && i < units.length; k++){
+        units[i].style.opacity = '1';
+        i++;
+      }
+      if (i < units.length){
+        swarmTimers.push(setTimeout(run, base * (0.7 + Math.random() * 0.6)));
+      }
+    }, Math.max(0, delay / swarmSpeed)));
+  }
+
+  function runTyping(){
+    var vh = window.innerHeight;
+    var jobs = [];
+    function push(sel, group, step, weight){
+      Array.prototype.forEach.call(document.querySelectorAll(sel), function(el){
+        var r = el.getBoundingClientRect();
+        if (!r.width || r.top > vh - 24) return;
+        jobs.push({el:el, group:group, step:step, top:r.top, weight:weight});
+      });
+    }
+    /* 逐字：主标题、徽章、App 名、品牌名 */
+    push('.hero h1', 1, 34, 0);
+    push('.pill span:last-child', 1, 16, 1);
+    push('.badge b', 1, 16, 2);
+    push('.chat-name', 1, 14, 2);
+    push('.app-title', 1, 14, 3);
+    push('.brand-text', 1, 12, 1);
+    /* 分块加速：长句、数据条、副标题、列表 */
+    push('.lead', 5, 46, 3);
+    push('.stats', 3, 26, 4);
+    push('.badge i', 4, 30, 4);
+    push('.app-sub', 5, 40, 5);
+    push('.app-desc', 6, 40, 6);
+    push('.feature-list li', 6, 34, 7);
+
+    jobs.sort(function(a, b){ return a.weight - b.weight || a.top - b.top; });
+    jobs.forEach(function(j, idx){
+      typeElement(j.el, j.group, j.step, T.typeStart + idx * 70);
+    });
+  }
+
+  function restoreTyped(){
+    typedEls.forEach(function(o){
+      try{ o.el.innerHTML = o.html; o.el.style.clipPath = ''; }catch(e){}
+    });
+    typedEls = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.grad'), function(g){
+      g.style.clipPath = '';
+    });
   }
 
   function finishSwarm(){
-    if (!swarmOn) return;
-    swarmOn = false;
+    if (!swarmBusy) return;
+    swarmBusy = false;
+    swarmStopped = true;
     swarmTimers.forEach(function(id){ clearTimeout(id); });
     swarmTimers = [];
+    swarmAnims.forEach(function(a){ try{ a.cancel(); }catch(e){} });
+    swarmAnims = [];
     document.removeEventListener('pointerdown', onSkipSwarm);
     document.removeEventListener('keydown', onSkipKey);
     window.removeEventListener('scroll', onSkipSwarm);
-    if (swarmRoot) { swarmRoot.remove(); swarmRoot = null; }
+    restoreTyped();
+    if (swarmLayer) { swarmLayer.remove(); swarmLayer = null; }
   }
   function onSkipSwarm(){ finishSwarm(); }
   function onSkipKey(e){ if (e.key === 'Escape') finishSwarm(); }
 
   function playSwarm(){
-    if (swarmOn || swarmBlockedBy()) return;
-    if (!document.body.animate) return;
-    swarmOn = true;
+    if (swarmBusy || swarmBlockedBy()) return;
+    var plan = buildPlan();
+    if (!plan) return;
 
-    swarmRoot = document.createElement('div');
-    swarmRoot.className = 'swarm';
-    swarmRoot.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(swarmRoot);
+    swarmBusy = true;
+    swarmStopped = false;
+    typedEls = [];
+
+    swarmLayer = document.createElement('div');
+    swarmLayer.className = 'swarm';
+    swarmLayer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(swarmLayer);
 
     var vw = window.innerWidth;
     var vh = window.innerHeight;
-    var specs = [
-      {label:'UI',      color:'#4F46E5', sel:'.nav-links a',
-       px:function(r){ return r.left + r.width - 8; }, py:function(r){ return r.top + r.height - 2; },
-       from:'left',   dur:760, delay:0},
-      {label:'Flutter', color:'#0891B2', sel:'.phone',
-       px:function(r){ return r.right - 20; }, py:function(r){ return r.top + 30; },
-       from:'right',  dur:820, delay:130},
-      {label:'QA',      color:'#059669', sel:'.hero h1',
-       px:function(r){ return r.right + 6; }, py:function(r){ return r.top + 16; },
-       from:'bottom', dur:780, delay:260},
-      {label:'Release', color:'#D97706', sel:'.cta-row',
-       px:function(r){ return r.left + 24; }, py:function(r){ return r.bottom - 14; },
-       from:'right',  dur:840, delay:390}
-    ];
+    var cx = vw * 0.5;
+    var cy = vh * 0.42;
+    var pointIdx = 0;
+    var pool = [];
 
-    specs.forEach(function(sp){
-      var target = document.querySelector(sp.sel);
-      if (!target) return;
-      var r = target.getBoundingClientRect();
-      if (!r.width && !r.height) return;
+    for (var i = 0; i < SWARM_TOTAL; i++){
+      var isMain = i < SWARM_MAIN.length;
+      var conf = isMain ? SWARM_MAIN[i] : {label:'', color: SWARM_PALETTE[i % SWARM_PALETTE.length]};
+      var size = isMain ? 20 : (8 + Math.round(Math.random() * 4));
+      var node = swarmCursor(conf.color, conf.label, size);
+      swarmLayer.appendChild(node);
+      pool.push({node:node, color:conf.color, main:isMain, home:{x:0, y:0}});
+    }
 
-      var px = sp.px(r);
-      var py = sp.py(r);
-      px = Math.min(Math.max(px, 26), vw - 104);
-      py = Math.min(Math.max(py, 76), vh - 96);
+    function nextPoint(){
+      var p = plan.points[pointIdx % plan.points.length];
+      pointIdx++;
+      return p;
+    }
 
-      var el = swarmCursor(sp.color, sp.label);
-      swarmRoot.appendChild(el);
-
-      var sx, sy;
-      if (sp.from === 'left') { sx = -80; sy = py - vh * 0.18; }
-      else if (sp.from === 'bottom') { sx = px + 140; sy = vh + 100; }
-      else { sx = vw + 90; sy = py + vh * 0.12; }
-
-      var mx = (sx + px) / 2 + (sx < px ? -70 : 70);
-      var my = (sy + py) / 2 - 50;
-
-      var anim = el.animate([
-        {transform:'translate3d(' + sx + 'px,' + sy + 'px,0)', opacity:0, offset:0},
-        {transform:'translate3d(' + mx + 'px,' + my + 'px,0)', opacity:1, offset:.55},
-        {transform:'translate3d(' + px + 'px,' + py + 'px,0)', opacity:1, offset:1}
-      ], {duration: sp.dur, delay: sp.delay, easing:'cubic-bezier(.22,1,.32,1)', fill:'both'});
-
-      anim.onfinish = function(){
-        swarmSnap(target);
-        swarmPulse(px, py, sp.color);
-        el.animate([{opacity:1}, {opacity:1, offset:.55}, {opacity:0}], {duration:520, easing:'ease-out', fill:'forwards'});
+    function flyOut(c){
+      if (swarmStopped) return;
+      var p = nextPoint();
+      var spread = c.main ? 6 : 24;
+      var jx = (Math.random() * 2 - 1) * spread;
+      var jy = (Math.random() * 2 - 1) * spread;
+      var tx = p.x + jx;
+      var ty = p.y + jy;
+      var a = swarmAnim(c.node, [
+        {transform:'translate3d(' + c.home.x + 'px,' + c.home.y + 'px,0)'},
+        {transform:'translate3d(' + tx + 'px,' + ty + 'px,0)'}
+      ], {duration:T.scatterDur, delay:Math.random() * T.scatterSpread, easing:'cubic-bezier(.3,.9,.3,1)', fill:'both'});
+      if (a) a.onfinish = function(){
+        if (swarmStopped) return;
+        swarmAnim(c.node, [
+          {transform:'translate3d(' + tx + 'px,' + ty + 'px,0)'},
+          {transform:'translate3d(' + (tx + 5) + 'px,' + (ty - 6) + 'px,0)', offset:.5},
+          {transform:'translate3d(' + tx + 'px,' + ty + 'px,0)'}
+        ], {duration:1100, easing:'ease-in-out', fill:'both'});
       };
+    }
+
+    pool.forEach(function(c){
+      var ang = Math.random() * Math.PI * 2;
+      var rad = 36 + Math.random() * 130;
+      var gx = cx + Math.cos(ang) * rad;
+      var gy = cy + Math.sin(ang) * rad * 0.6;
+      gx = Math.min(Math.max(gx, 40), vw - 40);
+      gy = Math.min(Math.max(gy, 90), vh - 60);
+      c.home.x = gx;
+      c.home.y = gy;
+
+      var side = Math.floor(Math.random() * 4);
+      var sx = side === 0 ? -70 : side === 1 ? vw + 70 : gx + (Math.random() * 2 - 1) * vw * 0.35;
+      var sy = side === 2 ? -70 : side === 3 ? vh + 70 : gy + (Math.random() * 2 - 1) * vh * 0.35;
+      var mx = (sx + gx) / 2;
+      var my = (sy + gy) / 2 - 30;
+
+      var a = swarmAnim(c.node, [
+        {transform:'translate3d(' + sx + 'px,' + sy + 'px,0) scale(.82)', opacity:0},
+        {transform:'translate3d(' + mx + 'px,' + my + 'px,0) scale(1)', opacity:1, offset:.6},
+        {transform:'translate3d(' + gx + 'px,' + gy + 'px,0) scale(1)', opacity:1}
+      ], {duration:T.gatherDur, delay:Math.random() * T.gatherSpread, easing:'cubic-bezier(.2,.85,.25,1)', fill:'both'});
+      if (a) a.onfinish = function(){ flyOut(c); };
     });
 
-    swarmTimers.push(setTimeout(finishSwarm, 2300));
+    plan.frames.forEach(function(f){ drawFrame(f.rect, f.color, f.delay); });
+
+    runTyping();
+
+    swarmTimer(function(){
+      if (swarmStopped) return;
+      pool.forEach(function(c){
+        swarmAnim(c.node, [{opacity:1}, {opacity:0}], {duration:420, easing:'ease-out', fill:'forwards'});
+      });
+    }, T.fadeAt);
+
+    swarmTimer(finishSwarm, T.end);
+
     document.addEventListener('pointerdown', onSkipSwarm, {passive:true});
     document.addEventListener('keydown', onSkipKey);
     window.addEventListener('scroll', onSkipSwarm, {passive:true});
@@ -1187,18 +1494,57 @@ header.scrolled{
     try{ sessionStorage.setItem(SWARM_KEY, '1'); }catch(e){}
   }
 
-  var swarmSeen = false;
-  try{ swarmSeen = sessionStorage.getItem(SWARM_KEY) === '1'; }catch(e){}
-  if (!swarmSeen) setTimeout(playSwarm, 300);
+  function setSwarmSpeed(v){
+    swarmSpeed = v === 2 ? 2 : 1;
+    Array.prototype.forEach.call(document.querySelectorAll('.speed-chip'), function(b){
+      var on = Number(b.getAttribute('data-speed')) === swarmSpeed;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function startSwarm(force){
+    if (swarmBusy) finishSwarm();
+    if (swarmBlockedBy()) return;
+    if (force !== true){
+      var seen = false;
+      try{ seen = sessionStorage.getItem(SWARM_KEY) === '1'; }catch(e){}
+      if (seen) return;
+    }
+    playSwarm();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.speed-chip'), function(b){
+    b.addEventListener('click', function(){
+      setSwarmSpeed(Number(b.getAttribute('data-speed')) || 1);
+      if (swarmBusy){ finishSwarm(); swarmTimer(function(){ startSwarm(true); }, 80); }
+    });
+  });
 
   var replayBtn = document.getElementById('replaySwarm');
-  if (replayBtn) {
+  if (replayBtn){
     replayBtn.addEventListener('click', function(e){
       e.preventDefault();
       finishSwarm();
-      playSwarm();
+      startSwarm(true);
     });
   }
+
+  (function bootSwarm(){
+    var seen = false;
+    try{ seen = sessionStorage.getItem(SWARM_KEY) === '1'; }catch(e){}
+    if (seen || swarmBlockedBy()) return;
+    function begin(){
+      setTimeout(function(){
+        measureFps(function(avg){
+          if (avg > 30) return;            /* 平均帧 > 30ms（<~33fps）直接跳过，保首屏流畅 */
+          playSwarm();
+        });
+      }, 260);
+    }
+    if (document.readyState === 'complete') begin();
+    else window.addEventListener('load', begin);
+  })();
 })();
 </script>
 </body>
