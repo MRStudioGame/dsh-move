@@ -543,6 +543,9 @@ header.scrolled{
 .hero{min-height:100vh;min-height:100svh;justify-content:center;}
 .hero>.wrap{width:100%;}
 .sec>.wrap{width:100%;}
+/* 首屏按一屏收口：上留白改成「导航高度 + 视觉留白」，避免内容顶出屏幕 */
+.hero{padding-top:calc(66px + 8vh);padding-bottom:88px;}
+@media(min-width:640px){.hero{padding-top:calc(80px + 9vh);padding-bottom:96px;}}
 /* 内容比一屏高时（手机端常见）自然撑开，不裁切 */
 @media(max-width:639px){
   .hero,.sec{min-height:auto;padding-bottom:96px;}
