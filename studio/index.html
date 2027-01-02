@@ -409,10 +409,10 @@ h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.025em;m
   font-size:12.5px;font-weight:600;color:#1E293B;transition:all .25s var(--ease);
 }
 .mail:hover{border-color:rgba(79,70,229,.35);background:#F5F7FF;color:var(--indigo);transform:translateY(-1px);}
-.mail-tag{
-  font-size:10px;font-weight:700;padding:2.5px 7px;border-radius:6px;color:#fff;flex:0 0 auto;
-  background:linear-gradient(135deg,#4F46E5,#06B6D4);
+.mail-ico{
+  width:20px;height:20px;flex:0 0 auto;display:block;object-fit:contain;
 }
+.mail:hover .mail-ico{transform:scale(1.06);transition:transform .25s var(--ease);}
 .mail-addr{word-break:break-all;}
 @media(max-width:639px){
   .mail-strip{padding:20px;}
@@ -746,12 +746,12 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:var(--surface)
         </div>
       </div>
       <div class="ms-mails">
-        <a class="mail" href="mailto:abcdefg1230852@qq.com">
-          <span class="mail-tag">QQ</span>
+        <a class="mail" href="mailto:abcdefg1230852@qq.com" title="QQ 邮箱">
+          <img class="mail-ico" src="assets/qq.png" alt="QQ 邮箱" width="20" height="20">
           <span class="mail-addr">abcdefg1230852@qq.com</span>
         </a>
-        <a class="mail" href="mailto:abcdefg1230852liqin@gmail.com">
-          <span class="mail-tag">Gmail</span>
+        <a class="mail" href="mailto:abcdefg1230852liqin@gmail.com" title="Gmail">
+          <img class="mail-ico" src="assets/gmail.png" alt="Gmail" width="20" height="20">
           <span class="mail-addr">abcdefg1230852liqin@gmail.com</span>
         </a>
       </div>
