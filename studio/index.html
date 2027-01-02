@@ -1361,7 +1361,7 @@ header.scrolled{
 
     jobs.sort(function(a, b){ return a.weight - b.weight || a.top - b.top; });
     jobs.forEach(function(j, idx){
-      typeElement(j.el, j.group, j.step, T.typeStart + idx * 70);
+      try{ typeElement(j.el, j.group, j.step, T.typeStart + idx * 70); }catch(e){}
     });
   }
 
@@ -1408,6 +1408,9 @@ header.scrolled{
     swarmLayer.className = 'swarm';
     swarmLayer.setAttribute('aria-hidden', 'true');
     document.body.appendChild(swarmLayer);
+
+    /* 兜底看门狗：任何异常都不允许把正文留在隐藏态 */
+    swarmTimers.push(setTimeout(function(){ finishSwarm(); }, T.end + 1600));
 
     var vw = window.innerWidth;
     var vh = window.innerHeight;
